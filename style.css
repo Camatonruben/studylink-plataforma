@@ -430,19 +430,70 @@ select {
 @media (max-width: 768px) {
     .split-screen {
         flex-direction: column;
+        /* Pone uno encima del otro */
     }
 
     .left-panel {
-        display: none;
+        display: flex;
+        /* ¡La mostramos de nuevo! */
+        flex: 0 0 35vh;
+        /* Ocupa el 35% de la altura de la pantalla */
+        padding: 20px;
+        align-items: flex-end;
+        /* Texto abajo */
+        justify-content: flex-start;
     }
 
+    .left-panel .content {
+        width: 100%;
+    }
+
+    .left-panel h1 {
+        font-size: 1.8rem;
+        /* Título más pequeño */
+        margin-bottom: 0;
+    }
+
+    .left-panel p {
+        display: none;
+        /* Ocultamos el texto largo para que no estorbe */
+    }
+
+    .right-panel {
+        flex: 1;
+        /* Ocupa el resto del espacio */
+        border-top-left-radius: 30px;
+        /* Efecto "Tarjeta" redondeada */
+        border-top-right-radius: 30px;
+        background: white;
+        margin-top: -25px;
+        /* Sube un poco para tapar la imagen */
+        padding: 30px 20px;
+        /* Menos padding a los lados */
+        align-items: flex-start;
+        /* Formulario empieza arriba */
+    }
+
+    .login-container {
+        margin-top: 10px;
+        /* Espacio arriba del título iniciar sesión */
+    }
+
+    /* Ajustes para la App interna (app.html) en celular */
     nav {
         padding: 15px;
+        flex-direction: column;
+        /* Logo arriba, botón abajo */
+        gap: 10px;
     }
 
     .form-grid {
         grid-template-columns: 1fr;
+        /* Una sola columna en formularios */
     }
 
-    /* En celular, una columna */
+    .card-actions a {
+        font-size: 0.9rem;
+        /* Botones un poco más pequeños */
+    }
 }
