@@ -1,17 +1,14 @@
-/* style.css - Diseño Completo (Login + App) */
+/* style.css - Diseño Final (Login Centrado + Market + App) */
 
 /* 1. CONFIGURACIÓN GENERAL */
 body {
     margin: 0;
     padding: 0;
     font-family: 'Poppins', sans-serif;
-    /* Fuente moderna */
     background-color: #f0f2f5;
-    /* Gris muy suave para el fondo de la app */
     color: #333;
 }
 
-/* Tipografía general */
 h1,
 h2,
 h3 {
@@ -24,7 +21,7 @@ p {
     line-height: 1.6;
 }
 
-/* Botones Generales (Reutilizables) */
+/* Botones Generales */
 button {
     padding: 12px 20px;
     border: none;
@@ -40,6 +37,8 @@ button[type="submit"],
     background-color: #007bff;
     color: white;
     box-shadow: 0 4px 6px rgba(0, 123, 255, 0.2);
+    width: 100%;
+    /* Asegura que los botones ocupen todo el ancho */
 }
 
 button[type="submit"]:hover {
@@ -53,7 +52,6 @@ button[type="submit"]:hover {
 .split-screen {
     display: flex;
     height: 100vh;
-    /* Ocupa toda la altura solo en el login */
     width: 100%;
     background-color: white;
 }
@@ -76,9 +74,9 @@ button[type="submit"]:hover {
 }
 
 .left-panel h1 {
-    color: white;
     font-size: 3rem;
     margin-bottom: 10px;
+    color: white;
 }
 
 .left-panel p {
@@ -99,20 +97,36 @@ button[type="submit"]:hover {
     max-width: 380px;
 }
 
-/* Inputs del Login y App */
+/* --- AQUÍ ESTÁ EL ARREGLO DEL CENTRADO --- */
+.login-container form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.input-group {
+    width: 100%;
+    margin-bottom: 15px;
+    box-sizing: border-box;
+    /* Importante para que no se salga del ancho */
+}
+
 input[type="email"],
 input[type="password"],
 input[type="text"],
+input[type="number"],
+input[type="tel"],
 textarea {
     width: 100%;
     padding: 12px 15px;
     margin-top: 5px;
-    margin-bottom: 15px;
     border: 1px solid #ddd;
     border-radius: 8px;
     background-color: #f9f9f9;
     font-family: 'Poppins', sans-serif;
     box-sizing: border-box;
+    /* Evita que el padding rompa el diseño */
     transition: 0.3s;
 }
 
@@ -124,16 +138,34 @@ textarea:focus {
     box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
 }
 
+/* Separador 'o' centrado */
 .divider {
+    width: 100%;
     text-align: center;
-    margin: 10px 0;
+    margin: 15px 0;
     color: #aaa;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Líneas decorativas al lado de la 'o' */
+.divider::before,
+.divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #e0e0e0;
+    margin: 0 10px;
 }
 
 .secondary {
     background-color: white;
     border: 2px solid #eee;
     color: #555;
+    width: 100%;
+    /* Botón registrarse ancho completo */
 }
 
 .secondary:hover {
@@ -142,10 +174,8 @@ textarea:focus {
 }
 
 /* =========================================
-   SECCIÓN 2: DASHBOARD APP (app.html)
+   SECCIÓN 2: DASHBOARD APP
    ========================================= */
-
-/* Barra de Navegación */
 nav {
     background-color: white;
     padding: 15px 40px;
@@ -162,9 +192,6 @@ nav .logo {
     font-size: 1.2rem;
     font-weight: 700;
     color: #007bff;
-    display: flex;
-    align-items: center;
-    gap: 10px;
 }
 
 nav #btnLogout {
@@ -172,7 +199,8 @@ nav #btnLogout {
     color: #666;
     border: 1px solid #ddd;
     padding: 8px 15px;
-    font-size: 0.9rem;
+    width: auto;
+    /* El botón de salir no debe ser gigante */
 }
 
 nav #btnLogout:hover {
@@ -181,14 +209,12 @@ nav #btnLogout:hover {
     color: #ff4d4d;
 }
 
-/* Contenedor Principal Centrado */
 .main-container {
     max-width: 900px;
     margin: 30px auto;
     padding: 0 20px;
 }
 
-/* Sección de Subir Archivo (Tarjeta Blanca) */
 .upload-section {
     background: white;
     padding: 30px;
@@ -197,116 +223,11 @@ nav #btnLogout:hover {
     margin-bottom: 40px;
 }
 
-.upload-section h2 {
-    margin-top: 0;
-    color: #2c3e50;
-}
-
-.file-input-wrapper {
-    background-color: #f8f9fa;
-    padding: 15px;
-    border-radius: 8px;
-    border: 2px dashed #ddd;
-    text-align: center;
-    margin-bottom: 20px;
-    cursor: pointer;
-}
-
-.file-input-wrapper:hover {
-    border-color: #007bff;
-    background-color: #f0f7ff;
-}
-
-/* Muro de Recursos */
-.feed-section h2 {
-    font-size: 1.5rem;
-    margin-bottom: 20px;
-    border-left: 5px solid #007bff;
-    padding-left: 15px;
-}
-
-.posts-grid {
-    display: grid;
-    gap: 20px;
-}
-
-/* Tarjetas de Aportes (Cards) */
-.card {
-    background: white;
-    padding: 25px;
-    border-radius: 12px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-    transition: transform 0.2s ease;
-    border-left: 4px solid transparent;
-    /* Borde invisible inicial */
-}
-
-.card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
-    border-left: 4px solid #007bff;
-    /* Aparece color al pasar mouse */
-}
-
-.card h3 {
-    margin: 0 0 10px 0;
-    font-size: 1.2rem;
-}
-
-.card p {
-    margin-bottom: 15px;
-    color: #555;
-}
-
-.card small {
-    display: block;
-    color: #999;
-    font-size: 0.85rem;
-    margin-bottom: 15px;
-}
-
-/* Botón de descarga dentro de la card */
-.card a {
-    display: inline-block;
-    text-decoration: none;
-    background-color: #e7f1ff;
-    color: #007bff;
-    padding: 8px 15px;
-    border-radius: 6px;
-    font-weight: 600;
-    font-size: 0.9rem;
-    transition: 0.2s;
-}
-
-.card a:hover {
-    background-color: #007bff;
-    color: white;
-}
-
-/* Ajustes para móviles */
-@media (max-width: 768px) {
-    .split-screen {
-        flex-direction: column;
-    }
-
-    .left-panel {
-        display: none;
-    }
-
-    /* Ocultar imagen login en móvil */
-    nav {
-        padding: 15px;
-    }
-}
-
-/* NUEVOS ESTILOS PARA DARLE NIVEL PROFESIONAL */
-
-/* Grid del formulario para que Título y Categoría estén lado a lado */
 .form-grid {
     display: grid;
     grid-template-columns: 2fr 1fr;
-    /* El título ocupa el doble que la categoría */
     gap: 15px;
+    margin-bottom: 15px;
 }
 
 select {
@@ -319,7 +240,22 @@ select {
     color: #555;
 }
 
-/* Header del Feed con Filtros */
+.file-input-wrapper {
+    background-color: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+    border: 2px dashed #ddd;
+    text-align: center;
+    margin: 20px 0;
+    cursor: pointer;
+}
+
+.file-input-wrapper:hover {
+    border-color: #007bff;
+    background-color: #f0f7ff;
+}
+
+/* --- MURO Y TARJETAS --- */
 .feed-header {
     display: flex;
     justify-content: space-between;
@@ -341,7 +277,7 @@ select {
     padding: 6px 12px;
     border-radius: 20px;
     font-size: 0.85rem;
-    transition: 0.3s;
+    width: auto;
 }
 
 .filter-btn:hover,
@@ -351,15 +287,55 @@ select {
     border-color: #007bff;
 }
 
-/* MEJORA DE LA TARJETA (CARD) */
-.card {
-    overflow: hidden;
-    /* Para que la imagen no se salga */
-    display: flex;
-    flex-direction: column;
+.posts-grid {
+    display: grid;
+    gap: 20px;
 }
 
-/* Etiqueta de Categoría (Badge) */
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    transition: transform 0.2s ease;
+    border-left: 4px solid transparent;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    border-left: 4px solid #007bff;
+}
+
+.card h3 {
+    margin: 0 0 10px 0;
+    font-size: 1.2rem;
+}
+
+.card p {
+    margin-bottom: 15px;
+    color: #555;
+}
+
+.card small {
+    display: block;
+    color: #999;
+    font-size: 0.85rem;
+    margin-bottom: 15px;
+}
+
+/* Vista Previa Imagen */
+.card-image-preview {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin: 10px 0;
+    border: 1px solid #eee;
+}
+
+/* Badges de Categoría */
 .badge {
     display: inline-block;
     padding: 4px 10px;
@@ -370,23 +346,22 @@ select {
     text-transform: uppercase;
 }
 
-/* Colores dinámicos para las etiquetas */
-.badge.Desarrollo {
-    background-color: #e1f5fe;
-    color: #0288d1;
+.badge.Tecnologia {
+    background-color: #e3f2fd;
+    color: #1565c0;
 }
 
-.badge.Redes {
-    background-color: #e8f5e9;
-    color: #388e3c;
-}
-
-.badge.Matematicas {
+.badge.Papeleria {
     background-color: #fff3e0;
-    color: #f57c00;
+    color: #ef6c00;
 }
 
-.badge.Hardware {
+.badge.Libros {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+}
+
+.badge.Tutorias {
     background-color: #f3e5f5;
     color: #7b1fa2;
 }
@@ -396,38 +371,78 @@ select {
     color: #616161;
 }
 
-/* Vista Previa de Imagen */
-.card-image-preview {
-    width: 100%;
-    height: 180px;
-    object-fit: cover;
-    /* Recorta la imagen para que se vea bonita */
-    border-radius: 8px;
-    margin-top: 10px;
-    margin-bottom: 10px;
-    border: 1px solid #eee;
+/* --- NUEVO: ESTILOS DE PRECIOS Y WHATSAPP --- */
+.badge-price {
+    background-color: #28a745;
+    /* Verde Dinero */
+    color: white;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    margin-left: 5px;
 }
 
-/* Icono para PDFs */
-.pdf-icon {
-    font-size: 3rem;
-    color: #dc3545;
-    margin: 10px 0;
+.badge-free {
+    background-color: #6c757d;
+    /* Gris */
+    color: white;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 0.7rem;
+    margin-left: 5px;
 }
-/* Botón de Borrar (Solo visible para el dueño) */
+
+/* Botón de acción en la tarjeta */
+.card-actions a {
+    display: block;
+    padding: 10px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.2s;
+    text-align: center;
+    /* Centrar texto del botón */
+}
+
+.card-actions a:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+/* Botón Borrar */
 .btn-delete {
     background-color: transparent;
     border: none;
-    color: #dc3545; /* Rojo */
+    color: #dc3545;
     cursor: pointer;
     font-size: 1.1rem;
-    padding: 5px 10px;
-    border-radius: 5px;
-    transition: 0.3s;
-    margin-left: 10px;
+    padding: 5px;
+    width: auto;
 }
 
 .btn-delete:hover {
     background-color: #ffeaea;
     transform: scale(1.1);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .split-screen {
+        flex-direction: column;
+    }
+
+    .left-panel {
+        display: none;
+    }
+
+    nav {
+        padding: 15px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* En celular, una columna */
 }
