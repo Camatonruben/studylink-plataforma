@@ -1,4 +1,4 @@
-/* style.css - Diseño Final (Login Centrado + Market + App) */
+/* style.css - COMPLETO (Seguridad + Market + Mobile Pro) */
 
 /* 1. CONFIGURACIÓN GENERAL */
 body {
@@ -21,7 +21,7 @@ p {
     line-height: 1.6;
 }
 
-/* Botones Generales */
+/* Botones */
 button {
     padding: 12px 20px;
     border: none;
@@ -38,7 +38,6 @@ button[type="submit"],
     color: white;
     box-shadow: 0 4px 6px rgba(0, 123, 255, 0.2);
     width: 100%;
-    /* Asegura que los botones ocupen todo el ancho */
 }
 
 button[type="submit"]:hover {
@@ -47,7 +46,7 @@ button[type="submit"]:hover {
 }
 
 /* =========================================
-   SECCIÓN 1: LOGIN (SPLIT SCREEN)
+   LOGIN (SPLIT SCREEN)
    ========================================= */
 .split-screen {
     display: flex;
@@ -97,7 +96,6 @@ button[type="submit"]:hover {
     max-width: 380px;
 }
 
-/* --- AQUÍ ESTÁ EL ARREGLO DEL CENTRADO --- */
 .login-container form {
     display: flex;
     flex-direction: column;
@@ -105,18 +103,13 @@ button[type="submit"]:hover {
     width: 100%;
 }
 
+/* Inputs */
 .input-group {
     width: 100%;
     margin-bottom: 15px;
-    box-sizing: border-box;
-    /* Importante para que no se salga del ancho */
 }
 
-input[type="email"],
-input[type="password"],
-input[type="text"],
-input[type="number"],
-input[type="tel"],
+input,
 textarea {
     width: 100%;
     padding: 12px 15px;
@@ -126,31 +119,19 @@ textarea {
     background-color: #f9f9f9;
     font-family: 'Poppins', sans-serif;
     box-sizing: border-box;
-    /* Evita que el padding rompa el diseño */
-    transition: 0.3s;
 }
 
-input:focus,
-textarea:focus {
-    border-color: #007bff;
-    background-color: #fff;
-    outline: none;
-    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
-}
-
-/* Separador 'o' centrado */
+/* Separador 'o' */
 .divider {
     width: 100%;
     text-align: center;
     margin: 15px 0;
     color: #aaa;
-    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
-/* Líneas decorativas al lado de la 'o' */
 .divider::before,
 .divider::after {
     content: "";
@@ -165,7 +146,6 @@ textarea:focus {
     border: 2px solid #eee;
     color: #555;
     width: 100%;
-    /* Botón registrarse ancho completo */
 }
 
 .secondary:hover {
@@ -174,7 +154,7 @@ textarea:focus {
 }
 
 /* =========================================
-   SECCIÓN 2: DASHBOARD APP
+   APP DASHBOARD
    ========================================= */
 nav {
     background-color: white;
@@ -194,25 +174,34 @@ nav .logo {
     color: #007bff;
 }
 
-nav #btnLogout {
-    background-color: transparent;
-    color: #666;
-    border: 1px solid #ddd;
-    padding: 8px 15px;
-    width: auto;
-    /* El botón de salir no debe ser gigante */
-}
-
-nav #btnLogout:hover {
-    background-color: #fff0f0;
-    border-color: #ff4d4d;
-    color: #ff4d4d;
-}
-
 .main-container {
     max-width: 900px;
     margin: 30px auto;
     padding: 0 20px;
+}
+
+/* Banner de Seguridad */
+.security-banner {
+    background-color: #fff3cd;
+    border: 1px solid #ffeeba;
+    color: #856404;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.security-icon {
+    font-size: 1.5rem;
+}
+
+.security-text small {
+    display: block;
+    margin-top: 5px;
+    opacity: 0.8;
 }
 
 .upload-section {
@@ -227,7 +216,6 @@ nav #btnLogout:hover {
     display: grid;
     grid-template-columns: 2fr 1fr;
     gap: 15px;
-    margin-bottom: 15px;
 }
 
 select {
@@ -236,8 +224,6 @@ select {
     border: 1px solid #ddd;
     border-radius: 8px;
     background-color: #f9f9f9;
-    font-family: 'Poppins', sans-serif;
-    color: #555;
 }
 
 .file-input-wrapper {
@@ -250,12 +236,7 @@ select {
     cursor: pointer;
 }
 
-.file-input-wrapper:hover {
-    border-color: #007bff;
-    background-color: #f0f7ff;
-}
-
-/* --- MURO Y TARJETAS --- */
+/* Feed y Filtros */
 .feed-header {
     display: flex;
     justify-content: space-between;
@@ -268,20 +249,20 @@ select {
 .filter-buttons {
     display: flex;
     gap: 10px;
+    flex-wrap: wrap;
 }
 
 .filter-btn {
     background: white;
     border: 1px solid #ddd;
-    color: #666;
     padding: 6px 12px;
     border-radius: 20px;
-    font-size: 0.85rem;
     width: auto;
+    font-size: 0.85rem;
 }
 
-.filter-btn:hover,
-.filter-btn.active {
+.filter-btn.active,
+.filter-btn:hover {
     background-color: #007bff;
     color: white;
     border-color: #007bff;
@@ -297,7 +278,6 @@ select {
     padding: 25px;
     border-radius: 12px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-    transition: transform 0.2s ease;
     border-left: 4px solid transparent;
     overflow: hidden;
 }
@@ -308,24 +288,6 @@ select {
     border-left: 4px solid #007bff;
 }
 
-.card h3 {
-    margin: 0 0 10px 0;
-    font-size: 1.2rem;
-}
-
-.card p {
-    margin-bottom: 15px;
-    color: #555;
-}
-
-.card small {
-    display: block;
-    color: #999;
-    font-size: 0.85rem;
-    margin-bottom: 15px;
-}
-
-/* Vista Previa Imagen */
 .card-image-preview {
     width: 100%;
     height: 180px;
@@ -335,7 +297,7 @@ select {
     border: 1px solid #eee;
 }
 
-/* Badges de Categoría */
+/* Badges y Colores */
 .badge {
     display: inline-block;
     padding: 4px 10px;
@@ -343,7 +305,6 @@ select {
     font-size: 0.75rem;
     font-weight: 600;
     margin-bottom: 10px;
-    text-transform: uppercase;
 }
 
 .badge.Tecnologia {
@@ -361,20 +322,20 @@ select {
     color: #2e7d32;
 }
 
-.badge.Tutorias {
-    background-color: #f3e5f5;
-    color: #7b1fa2;
+.badge.Duda {
+    background-color: #fff8e1;
+    color: #ffa000;
+    border: 1px solid #ffe082;
 }
 
+/* Alerta amarilla */
 .badge.Otros {
     background-color: #eeeeee;
     color: #616161;
 }
 
-/* --- NUEVO: ESTILOS DE PRECIOS Y WHATSAPP --- */
 .badge-price {
     background-color: #28a745;
-    /* Verde Dinero */
     color: white;
     padding: 4px 8px;
     border-radius: 12px;
@@ -385,7 +346,6 @@ select {
 
 .badge-free {
     background-color: #6c757d;
-    /* Gris */
     color: white;
     padding: 4px 8px;
     border-radius: 12px;
@@ -393,26 +353,23 @@ select {
     margin-left: 5px;
 }
 
-/* Botón de acción en la tarjeta */
+/* Acciones */
 .card-actions a {
     display: block;
     padding: 10px;
     border-radius: 5px;
     text-decoration: none;
     font-weight: 600;
-    transition: 0.2s;
     text-align: center;
-    /* Centrar texto del botón */
+    transition: 0.2s;
 }
 
 .card-actions a:hover {
     opacity: 0.9;
-    transform: translateY(-1px);
 }
 
-/* Botón Borrar */
 .btn-delete {
-    background-color: transparent;
+    background: transparent;
     border: none;
     color: #dc3545;
     cursor: pointer;
@@ -421,79 +378,53 @@ select {
     width: auto;
 }
 
-.btn-delete:hover {
-    background-color: #ffeaea;
-    transform: scale(1.1);
-}
-
-/* Responsive */
+/* RESPONSIVE PRO (MÓVIL) */
 @media (max-width: 768px) {
     .split-screen {
         flex-direction: column;
-        /* Pone uno encima del otro */
+        background-color: #eef2f6;
     }
 
     .left-panel {
         display: flex;
-        /* ¡La mostramos de nuevo! */
         flex: 0 0 35vh;
-        /* Ocupa el 35% de la altura de la pantalla */
         padding: 20px;
         align-items: flex-end;
-        /* Texto abajo */
         justify-content: flex-start;
-    }
-
-    .left-panel .content {
-        width: 100%;
-    }
-
-    .left-panel h1 {
-        font-size: 1.8rem;
-        /* Título más pequeño */
-        margin-bottom: 0;
     }
 
     .left-panel p {
         display: none;
-        /* Ocultamos el texto largo para que no estorbe */
+    }
+
+    .left-panel h1 {
+        font-size: 1.8rem;
+        margin-bottom: 0;
     }
 
     .right-panel {
         flex: 1;
-        /* Ocupa el resto del espacio */
         border-top-left-radius: 30px;
-        /* Efecto "Tarjeta" redondeada */
         border-top-right-radius: 30px;
         background: white;
         margin-top: -25px;
-        /* Sube un poco para tapar la imagen */
         padding: 30px 20px;
-        /* Menos padding a los lados */
         align-items: flex-start;
-        /* Formulario empieza arriba */
+        box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.1);
     }
 
-    .login-container {
-        margin-top: 10px;
-        /* Espacio arriba del título iniciar sesión */
-    }
-
-    /* Ajustes para la App interna (app.html) en celular */
     nav {
         padding: 15px;
         flex-direction: column;
-        /* Logo arriba, botón abajo */
         gap: 10px;
     }
 
     .form-grid {
         grid-template-columns: 1fr;
-        /* Una sola columna en formularios */
     }
 
-    .card-actions a {
-        font-size: 0.9rem;
-        /* Botones un poco más pequeños */
+    .security-banner {
+        flex-direction: column;
+        text-align: center;
     }
 }
