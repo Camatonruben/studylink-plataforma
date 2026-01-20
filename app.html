@@ -12,51 +12,60 @@
 <body>
 
     <nav>
-        <div class="logo">🎓 Emprendimiento Educativo</div>
+        <div class="logo">🎓 StudyLink Market</div>
         <button id="btnLogout">Cerrar Sesión</button>
     </nav>
 
     <div class="main-container">
 
         <section class="upload-section">
-            <h2>🚀 Compartir conocimiento</h2>
+            <h2>🚀 Publicar producto o aporte</h2>
             <form id="uploadForm">
                 <div class="form-grid">
-                    <input type="text" id="tituloApunte" placeholder="Título del tema (ej. Derivadas Parciales)"
+                    <input type="text" id="tituloApunte" placeholder="Título (ej. Cargador Samsung / Cálculo PDF)"
                         required>
 
                     <select id="categoriaApunte" required>
-                        <option value="" disabled selected>Selecciona una categoría</option>
-                        <option value="Desarrollo">💻 Desarrollo de Software</option>
-                        <option value="Matematicas">📐 Matemáticas / Cálculo</option>
-                        <option value="Redes">🌐 Redes y Telecomunicaciones</option>
-                        <option value="Hardware">🖥️ Hardware / Gaming</option>
-                        <option value="Idiomas">🇬🇧 Idiomas</option>
+                        <option value="" disabled selected>Categoría</option>
+                        <option value="Tecnologia">🎧 Tecnología / Accesorios</option>
+                        <option value="Papeleria">✏️ Útiles / Papelería</option>
+                        <option value="Libros">📚 Libros / Apuntes</option>
+                        <option value="Tutorias">👨‍🏫 Tutorías</option>
                         <option value="Otros">📦 Otros</option>
                     </select>
                 </div>
 
-                <textarea id="descripcionApunte" placeholder="Describe brevemente tu aporte..." rows="3"></textarea>
+                <div class="form-grid" style="margin-top: 10px;">
+                    <div class="input-group">
+                        <input type="number" id="precioApunte" placeholder="Precio ($0.00 si es gratis)" step="0.01"
+                            min="0">
+                    </div>
+                    <div class="input-group">
+                        <input type="tel" id="telefonoContacto" placeholder="WhatsApp (ej. 0991234567)">
+                    </div>
+                </div>
+
+                <textarea id="descripcionApunte" placeholder="Descripción del producto o aporte..." rows="3"></textarea>
 
                 <div class="file-input-wrapper">
                     <i class="fas fa-cloud-upload-alt"></i>
-                    <label for="fileInput">Arrastra tu archivo o haz clic aquí (PDF/Imagen)</label>
+                    <label for="fileInput">Foto del producto o PDF</label>
                     <input type="file" id="fileInput" accept=".pdf, image/*" required>
                 </div>
 
-                <button type="submit" class="btn-primary">Publicar Aporte</button>
+                <button type="submit" class="btn-primary">Publicar Ahora</button>
             </form>
             <p id="uploadStatus"></p>
         </section>
 
         <section class="feed-section">
             <div class="feed-header">
-                <h2>📚 Biblioteca de Recursos</h2>
+                <h2>📦 Mercado y Recursos</h2>
                 <div class="filter-buttons">
                     <button class="filter-btn active" onclick="filtrar('Todos')">Todos</button>
-                    <button class="filter-btn" onclick="filtrar('Desarrollo')">💻 Dev</button>
-                    <button class="filter-btn" onclick="filtrar('Redes')">🌐 Redes</button>
-                    <button class="filter-btn" onclick="filtrar('Matematicas')">📐 Mate</button>
+                    <button class="filter-btn" onclick="filtrar('Tecnologia')">🎧 Tech</button>
+                    <button class="filter-btn" onclick="filtrar('Papeleria')">✏️ Útiles</button>
+                    <button class="filter-btn" onclick="filtrar('Libros')">📚 Libros</button>
                 </div>
             </div>
 
