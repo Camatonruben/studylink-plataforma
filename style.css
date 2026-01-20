@@ -1,0 +1,433 @@
+/* style.css - Diseño Completo (Login + App) */
+
+/* 1. CONFIGURACIÓN GENERAL */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    /* Fuente moderna */
+    background-color: #f0f2f5;
+    /* Gris muy suave para el fondo de la app */
+    color: #333;
+}
+
+/* Tipografía general */
+h1,
+h2,
+h3 {
+    font-weight: 600;
+    color: #1a1a1a;
+}
+
+p {
+    color: #666;
+    line-height: 1.6;
+}
+
+/* Botones Generales (Reutilizables) */
+button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button[type="submit"],
+.btn-primary {
+    background-color: #007bff;
+    color: white;
+    box-shadow: 0 4px 6px rgba(0, 123, 255, 0.2);
+}
+
+button[type="submit"]:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   SECCIÓN 1: LOGIN (SPLIT SCREEN)
+   ========================================= */
+.split-screen {
+    display: flex;
+    height: 100vh;
+    /* Ocupa toda la altura solo en el login */
+    width: 100%;
+    background-color: white;
+}
+
+.left-panel {
+    flex: 1;
+    background: linear-gradient(rgba(0, 50, 100, 0.8), rgba(0, 30, 60, 0.9)),
+        url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1351&q=80');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    padding: 40px;
+}
+
+.left-panel .content {
+    max-width: 400px;
+}
+
+.left-panel h1 {
+    color: white;
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+
+.left-panel p {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1.1rem;
+}
+
+.right-panel {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 380px;
+}
+
+/* Inputs del Login y App */
+input[type="email"],
+input[type="password"],
+input[type="text"],
+textarea {
+    width: 100%;
+    padding: 12px 15px;
+    margin-top: 5px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+    font-family: 'Poppins', sans-serif;
+    box-sizing: border-box;
+    transition: 0.3s;
+}
+
+input:focus,
+textarea:focus {
+    border-color: #007bff;
+    background-color: #fff;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+}
+
+.divider {
+    text-align: center;
+    margin: 10px 0;
+    color: #aaa;
+}
+
+.secondary {
+    background-color: white;
+    border: 2px solid #eee;
+    color: #555;
+}
+
+.secondary:hover {
+    border-color: #007bff;
+    color: #007bff;
+}
+
+/* =========================================
+   SECCIÓN 2: DASHBOARD APP (app.html)
+   ========================================= */
+
+/* Barra de Navegación */
+nav {
+    background-color: white;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav .logo {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #007bff;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+nav #btnLogout {
+    background-color: transparent;
+    color: #666;
+    border: 1px solid #ddd;
+    padding: 8px 15px;
+    font-size: 0.9rem;
+}
+
+nav #btnLogout:hover {
+    background-color: #fff0f0;
+    border-color: #ff4d4d;
+    color: #ff4d4d;
+}
+
+/* Contenedor Principal Centrado */
+.main-container {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+/* Sección de Subir Archivo (Tarjeta Blanca) */
+.upload-section {
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+    margin-bottom: 40px;
+}
+
+.upload-section h2 {
+    margin-top: 0;
+    color: #2c3e50;
+}
+
+.file-input-wrapper {
+    background-color: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+    border: 2px dashed #ddd;
+    text-align: center;
+    margin-bottom: 20px;
+    cursor: pointer;
+}
+
+.file-input-wrapper:hover {
+    border-color: #007bff;
+    background-color: #f0f7ff;
+}
+
+/* Muro de Recursos */
+.feed-section h2 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    border-left: 5px solid #007bff;
+    padding-left: 15px;
+}
+
+.posts-grid {
+    display: grid;
+    gap: 20px;
+}
+
+/* Tarjetas de Aportes (Cards) */
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    transition: transform 0.2s ease;
+    border-left: 4px solid transparent;
+    /* Borde invisible inicial */
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    border-left: 4px solid #007bff;
+    /* Aparece color al pasar mouse */
+}
+
+.card h3 {
+    margin: 0 0 10px 0;
+    font-size: 1.2rem;
+}
+
+.card p {
+    margin-bottom: 15px;
+    color: #555;
+}
+
+.card small {
+    display: block;
+    color: #999;
+    font-size: 0.85rem;
+    margin-bottom: 15px;
+}
+
+/* Botón de descarga dentro de la card */
+.card a {
+    display: inline-block;
+    text-decoration: none;
+    background-color: #e7f1ff;
+    color: #007bff;
+    padding: 8px 15px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: 0.2s;
+}
+
+.card a:hover {
+    background-color: #007bff;
+    color: white;
+}
+
+/* Ajustes para móviles */
+@media (max-width: 768px) {
+    .split-screen {
+        flex-direction: column;
+    }
+
+    .left-panel {
+        display: none;
+    }
+
+    /* Ocultar imagen login en móvil */
+    nav {
+        padding: 15px;
+    }
+}
+
+/* NUEVOS ESTILOS PARA DARLE NIVEL PROFESIONAL */
+
+/* Grid del formulario para que Título y Categoría estén lado a lado */
+.form-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    /* El título ocupa el doble que la categoría */
+    gap: 15px;
+}
+
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+    font-family: 'Poppins', sans-serif;
+    color: #555;
+}
+
+/* Header del Feed con Filtros */
+.feed-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.filter-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.filter-btn {
+    background: white;
+    border: 1px solid #ddd;
+    color: #666;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    transition: 0.3s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background-color: #007bff;
+    color: white;
+    border-color: #007bff;
+}
+
+/* MEJORA DE LA TARJETA (CARD) */
+.card {
+    overflow: hidden;
+    /* Para que la imagen no se salga */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Etiqueta de Categoría (Badge) */
+.badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+/* Colores dinámicos para las etiquetas */
+.badge.Desarrollo {
+    background-color: #e1f5fe;
+    color: #0288d1;
+}
+
+.badge.Redes {
+    background-color: #e8f5e9;
+    color: #388e3c;
+}
+
+.badge.Matematicas {
+    background-color: #fff3e0;
+    color: #f57c00;
+}
+
+.badge.Hardware {
+    background-color: #f3e5f5;
+    color: #7b1fa2;
+}
+
+.badge.Otros {
+    background-color: #eeeeee;
+    color: #616161;
+}
+
+/* Vista Previa de Imagen */
+.card-image-preview {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    /* Recorta la imagen para que se vea bonita */
+    border-radius: 8px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #eee;
+}
+
+/* Icono para PDFs */
+.pdf-icon {
+    font-size: 3rem;
+    color: #dc3545;
+    margin: 10px 0;
+}
+/* Botón de Borrar (Solo visible para el dueño) */
+.btn-delete {
+    background-color: transparent;
+    border: none;
+    color: #dc3545; /* Rojo */
+    cursor: pointer;
+    font-size: 1.1rem;
+    padding: 5px 10px;
+    border-radius: 5px;
+    transition: 0.3s;
+    margin-left: 10px;
+}
+
+.btn-delete:hover {
+    background-color: #ffeaea;
+    transform: scale(1.1);
+}

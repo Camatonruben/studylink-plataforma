@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Plataforma Educativa</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!DOCTYPE html>
+    <html lang="es">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Login - StudyLink</title>
+        <link rel="stylesheet" href="style.css">
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    </head>
+
+    <body>
+
+        <div class="split-screen">
+            <div class="left-panel">
+                <div class="content">
+                    <h1>Bienvenido a StudyLink</h1>
+                    <p>La plataforma donde el conocimiento se comparte y los proyectos cobran vida.</p>
+                    <div class="social-icons">
+                        <span>🎓</span> <span>🚀</span> <span>📚</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="right-panel">
+                <div class="login-container">
+                    <h2>Iniciar Sesión</h2>
+                    <p>Ingresa tus credenciales para continuar</p>
+
+                    <form id="loginForm">
+                        <div class="input-group">
+                            <label>Correo Electrónico</label>
+                            <input type="email" id="email" placeholder="estudiante@ug.edu.ec" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Contraseña</label>
+                            <input type="password" id="password" placeholder="********" required>
+                        </div>
+
+                        <button type="submit" id="btnLogin">Entrar ahora</button>
+
+                        <div class="divider">
+                            <span>o</span>
+                        </div>
+
+                        <button type="button" id="btnRegister" class="secondary">Crear cuenta nueva</button>
+                    </form>
+
+                    <p id="mensajeError" class="error-msg"></p>
+                </div>
+            </div>
+        </div>
+
+        <script type="module" src="main.js"></script>
+    </body>
+
+    </html>
