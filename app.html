@@ -21,9 +21,9 @@
         <div class="security-banner">
             <div class="security-icon">🛡️</div>
             <div class="security-text">
-                <strong>Consejo de Seguridad:</strong> StudyLink conecta a la comunidad universitaria.
-                Al comprar o vender, realiza el intercambio dentro del campus y verifica el producto antes de pagar.
-                <br><small>La plataforma no se hace responsable por transacciones externas.</small>
+                <strong>Consejo de Seguridad:</strong> Al comprar o vender, realiza el intercambio dentro del campus y
+                verifica el producto antes de pagar.
+                <br><small>StudyLink no se hace responsable por transacciones externas.</small>
             </div>
         </div>
 
@@ -35,12 +35,11 @@
                         required>
 
                     <select id="categoriaApunte" required>
-                        <option value="" disabled selected>Selecciona una categoría</option>
+                        <option value="" disabled selected>Categoría</option>
                         <option value="Tecnologia">🎧 Tecnología / Accesorios</option>
                         <option value="Papeleria">✏️ Útiles / Papelería</option>
-
                         <option value="Libros">📚 Libros / Apuntes</option>
-                        <option value="Tutorias">👨‍🏫 Ofrecer Tutoría</option>
+                        <option value="Tutorias">👨‍🏫 Tutorías</option>
                         <option value="Duda">❓ Pregunta / Busco Ayuda</option>
                         <option value="Otros">📦 Otros</option>
                     </select>
@@ -78,12 +77,11 @@
                     <button class="filter-btn" onclick="filtrar('Tecnologia')">🎧 Tech</button>
                     <button class="filter-btn" onclick="filtrar('Papeleria')">✏️ Útiles</button>
                     <button class="filter-btn" onclick="filtrar('Libros')">📚 Libros</button>
-                    <button class="filter-btn" onclick="filtrar('Duda')">❓ Foro/Dudas</button>
+                    <button class="filter-btn" onclick="filtrar('Duda')">❓ Foro</button>
                 </div>
             </div>
 
-            <div id="postsContainer" class="posts-grid">
-            </div>
+            <div id="postsContainer" class="posts-grid"></div>
         </section>
 
     </div>

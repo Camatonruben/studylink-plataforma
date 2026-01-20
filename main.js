@@ -1,15 +1,14 @@
-// main.js - Login y Registro con SEGURIDAD (Verificación de Correo)
-
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 import {
     getAuth,
     createUserWithEmailAndPassword,
     signInWithEmailAndPassword,
     onAuthStateChanged,
-    sendEmailVerification
+    sendEmailVerification,
+    sendPasswordResetEmail
 } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 
-// --- CONFIGURACIÓN FIREBASE ---
+// CONFIGURACIÓN FIREBASE
 const firebaseConfig = {
     apiKey: "AIzaSyCT5BcsMC7qnAkgohz4DvBL60Aj577iCaQ",
     authDomain: "studylink-ceb30.firebaseapp.com",
@@ -20,113 +19,141 @@ const firebaseConfig = {
     measurementId: "G-J12W1NTQN7"
 };
 
-// Inicializar
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
-// Referencias al DOM
-const loginForm = document.getElementById('loginForm');
-const btnLogin = document.getElementById('btnLogin');
-const btnRegister = document.getElementById('btnRegister');
-const msg = document.getElementById('mensajeError');
+// --- 1. SISTEMA DE NAVEGACIÓN (SWITCH) ---
+const boxLogin = document.getElementById('loginBox');
+const boxRegister = document.getElementById('registerBox');
+const boxForgot = document.getElementById('forgotBox');
 
-// Verificar si ya hay sesión activa
+const btnIrARegistro = document.getElementById('btnIrARegistro');
+const btnVolverLogin = document.getElementById('btnVolverLogin');
+const linkOlvidaste = document.getElementById('linkOlvidaste');
+const btnVolverDeForgot = document.getElementById('btnVolverDeForgot');
+
+function mostrar(caja) {
+    boxLogin.style.display = 'none';
+    boxRegister.style.display = 'none';
+    boxForgot.style.display = 'none';
+    caja.style.display = 'block';
+}
+
+btnIrARegistro.addEventListener('click', () => mostrar(boxRegister));
+btnVolverLogin.addEventListener('click', () => mostrar(boxLogin));
+linkOlvidaste.addEventListener('click', (e) => { e.preventDefault(); mostrar(boxForgot); });
+btnVolverDeForgot.addEventListener('click', () => mostrar(boxLogin));
+
+// --- 2. VERIFICAR SESIÓN ---
 onAuthStateChanged(auth, (user) => {
     if (user && user.emailVerified) {
         window.location.href = "app.html";
     }
 });
 
-// --- LÓGICA DE INICIO DE SESIÓN (ACTUALIZADA) ---
-btnLogin.addEventListener('click', async (e) => {
+// --- 3. LOGIN ---
+const formLogin = document.getElementById('formLogin');
+const msgLogin = document.getElementById('msgLogin');
+
+formLogin.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const email = document.getElementById('email').value;
-    const password = document.getElementById('password').value;
+    const email = document.getElementById('emailLogin').value;
+    const pass = document.getElementById('passLogin').value;
+    const btn = document.getElementById('btnLogin');
 
-    msg.style.color = "#dc3545";
-    msg.innerText = "";
-
-    if (!email || !password) {
-        msg.innerText = "Por favor ingresa correo y contraseña.";
-        return;
-    }
+    msgLogin.style.color = "#dc3545";
+    msgLogin.innerText = "";
+    btn.disabled = true;
+    btn.innerText = "Entrando...";
 
     try {
-        const userCredential = await signInWithEmailAndPassword(auth, email, password);
+        const userCredential = await signInWithEmailAndPassword(auth, email, pass);
         const user = userCredential.user;
 
-        // VERIFICACIÓN DE SEGURIDAD MEJORADA
         if (user.emailVerified) {
             window.location.href = "app.html";
         } else {
-            // ¡AQUÍ ESTÁ EL TRUCO! 
-            // Si no está verificado, le reenviamos el correo ahora mismo.
             await sendEmailVerification(user);
-
-            msg.style.color = "#ffa000"; // Naranja advertencia
-            msg.innerText = "⚠️ Cuenta sin verificar. Acabamos de reenviarte el enlace a tu correo. ¡Revísalo (y el Spam)!";
+            msgLogin.style.color = "#ffa000";
+            msgLogin.innerText = "⚠️ Cuenta no verificada. Te reenviamos el correo de activación.";
             await auth.signOut();
         }
-
     } catch (error) {
-        console.error(error);
-        if (error.code === 'auth/invalid-credential') {
-            msg.innerText = "Correo o contraseña incorrectos.";
-        } else {
-            msg.innerText = "Error: " + error.message;
-        }
+        if (error.code === 'auth/invalid-credential') msgLogin.innerText = "Correo o contraseña incorrectos.";
+        else msgLogin.innerText = "Error: " + error.message;
+    } finally {
+        btn.disabled = false;
+        btn.innerText = "Entrar ahora";
     }
 });
 
-// --- LÓGICA DE REGISTRO (CON VALIDACIÓN) ---
-btnRegister.addEventListener('click', async () => {
-    const email = document.getElementById('email').value;
-    const password = document.getElementById('password').value;
+// --- 4. REGISTRO ---
+const formRegister = document.getElementById('formRegister');
+const msgRegister = document.getElementById('msgRegister');
 
-    msg.style.color = "#dc3545";
-    msg.innerText = "";
+formRegister.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = document.getElementById('emailRegister').value;
+    const pass = document.getElementById('passRegister').value;
+    const btnReg = document.getElementById('btnRegister');
 
-    // 1. Validar campos vacíos
-    if (!email || !password) {
-        msg.innerText = "Escribe un correo y contraseña para registrarte.";
-        return;
-    }
+    msgRegister.style.color = "#dc3545";
+    msgRegister.innerText = "";
 
-    // 2. BLINDAJE: Solo correos institucionales
     if (!email.endsWith('@ug.edu.ec')) {
-        msg.innerText = "🚫 Acceso restringido: Solo se permiten correos @ug.edu.ec";
+        msgRegister.innerText = "🚫 Solo se permiten correos @ug.edu.ec";
         return;
     }
 
     try {
-        btnLogin.innerText = "Creando cuenta...";
-        btnLogin.disabled = true;
+        btnReg.disabled = true;
+        btnReg.innerText = "Creando...";
 
-        // 3. Crear usuario
-        const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+        const userCredential = await createUserWithEmailAndPassword(auth, email, pass);
         const user = userCredential.user;
-
-        // 4. ENVIAR CORREO DE VERIFICACIÓN
         await sendEmailVerification(user);
 
-        alert(`✅ ¡Cuenta creada con éxito!\n\nHemos enviado un enlace de confirmación a ${email}.\nRevisa tu bandeja de entrada (o Spam) para activar tu cuenta.`);
-
-        // Limpiar formulario
-        loginForm.reset();
-        msg.style.color = "green";
-        msg.innerText = "Cuenta creada. Verifica tu correo para entrar.";
+        alert(`✅ Cuenta creada.\nHemos enviado un enlace a ${email}.`);
+        formRegister.reset();
+        mostrar(boxLogin);
+        msgLogin.style.color = "green";
+        msgLogin.innerText = "Cuenta creada. Revisa tu correo.";
 
     } catch (error) {
-        console.error(error);
-        if (error.code === 'auth/email-already-in-use') {
-            msg.innerText = "Este correo ya está registrado.";
-        } else if (error.code === 'auth/weak-password') {
-            msg.innerText = "La contraseña debe tener al menos 6 caracteres.";
-        } else {
-            msg.innerText = "Error: " + error.message;
-        }
+        if (error.code === 'auth/email-already-in-use') msgRegister.innerText = "Este correo ya está registrado.";
+        else if (error.code === 'auth/weak-password') msgRegister.innerText = "La contraseña es muy corta.";
+        else msgRegister.innerText = "Error: " + error.message;
     } finally {
-        btnLogin.innerText = "Entrar ahora";
-        btnLogin.disabled = false;
+        btnReg.disabled = false;
+        btnReg.innerText = "Registrarse";
+    }
+});
+
+// --- 5. RECUPERAR CONTRASEÑA ---
+const formForgot = document.getElementById('formForgot');
+const msgForgot = document.getElementById('msgForgot');
+
+formForgot.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = document.getElementById('emailForgot').value;
+    const btnForgot = document.getElementById('btnEnviarRecovery');
+
+    msgForgot.style.color = "#dc3545";
+    msgForgot.innerText = "";
+    btnForgot.disabled = true;
+    btnForgot.innerText = "Enviando...";
+
+    try {
+        await sendPasswordResetEmail(auth, email);
+        msgForgot.style.color = "green";
+        msgForgot.innerText = "✅ ¡Listo! Revisa tu correo para cambiar la clave.";
+        formForgot.reset();
+    } catch (error) {
+        if (error.code === 'auth/user-not-found') msgForgot.innerText = "Este correo no está registrado.";
+        else if (error.code === 'auth/invalid-email') msgForgot.innerText = "Correo inválido.";
+        else msgForgot.innerText = "Error: " + error.message;
+    } finally {
+        btnForgot.disabled = false;
+        btnForgot.innerText = "Enviar enlace";
     }
 });

@@ -1,6 +1,5 @@
-/* style.css - COMPLETO (Seguridad + Market + Mobile Pro) */
+/* style.css - Diseño Final */
 
-/* 1. CONFIGURACIÓN GENERAL */
 body {
     margin: 0;
     padding: 0;
@@ -21,7 +20,6 @@ p {
     line-height: 1.6;
 }
 
-/* Botones */
 button {
     padding: 12px 20px;
     border: none;
@@ -29,15 +27,15 @@ button {
     font-size: 1rem;
     font-weight: 600;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: 0.3s;
 }
 
 button[type="submit"],
 .btn-primary {
     background-color: #007bff;
     color: white;
-    box-shadow: 0 4px 6px rgba(0, 123, 255, 0.2);
     width: 100%;
+    box-shadow: 0 4px 6px rgba(0, 123, 255, 0.2);
 }
 
 button[type="submit"]:hover {
@@ -45,9 +43,7 @@ button[type="submit"]:hover {
     transform: translateY(-2px);
 }
 
-/* =========================================
-   LOGIN (SPLIT SCREEN)
-   ========================================= */
+/* LOGIN */
 .split-screen {
     display: flex;
     height: 100vh;
@@ -57,8 +53,7 @@ button[type="submit"]:hover {
 
 .left-panel {
     flex: 1;
-    background: linear-gradient(rgba(0, 50, 100, 0.8), rgba(0, 30, 60, 0.9)),
-        url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1351&q=80');
+    background: linear-gradient(rgba(0, 50, 100, 0.8), rgba(0, 30, 60, 0.9)), url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1351&q=80');
     background-size: cover;
     background-position: center;
     display: flex;
@@ -99,11 +94,9 @@ button[type="submit"]:hover {
 .login-container form {
     display: flex;
     flex-direction: column;
-    align-items: center;
     width: 100%;
 }
 
-/* Inputs */
 .input-group {
     width: 100%;
     margin-bottom: 15px;
@@ -117,11 +110,9 @@ textarea {
     border: 1px solid #ddd;
     border-radius: 8px;
     background-color: #f9f9f9;
-    font-family: 'Poppins', sans-serif;
     box-sizing: border-box;
 }
 
-/* Separador 'o' */
 .divider {
     width: 100%;
     text-align: center;
@@ -129,7 +120,6 @@ textarea {
     color: #aaa;
     display: flex;
     align-items: center;
-    justify-content: center;
 }
 
 .divider::before,
@@ -148,16 +138,9 @@ textarea {
     width: 100%;
 }
 
-.secondary:hover {
-    border-color: #007bff;
-    color: #007bff;
-}
-
-/* =========================================
-   APP DASHBOARD
-   ========================================= */
+/* APP */
 nav {
-    background-color: white;
+    background: white;
     padding: 15px 40px;
     display: flex;
     justify-content: space-between;
@@ -223,7 +206,7 @@ select {
     padding: 12px;
     border: 1px solid #ddd;
     border-radius: 8px;
-    background-color: #f9f9f9;
+    background: #f9f9f9;
 }
 
 .file-input-wrapper {
@@ -236,7 +219,7 @@ select {
     cursor: pointer;
 }
 
-/* Feed y Filtros */
+/* Feed */
 .feed-header {
     display: flex;
     justify-content: space-between;
@@ -246,18 +229,11 @@ select {
     gap: 10px;
 }
 
-.filter-buttons {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-}
-
 .filter-btn {
     background: white;
     border: 1px solid #ddd;
     padding: 6px 12px;
     border-radius: 20px;
-    width: auto;
     font-size: 0.85rem;
 }
 
@@ -297,7 +273,7 @@ select {
     border: 1px solid #eee;
 }
 
-/* Badges y Colores */
+/* Badges */
 .badge {
     display: inline-block;
     padding: 4px 10px;
@@ -308,52 +284,49 @@ select {
 }
 
 .badge.Tecnologia {
-    background-color: #e3f2fd;
+    background: #e3f2fd;
     color: #1565c0;
 }
 
 .badge.Papeleria {
-    background-color: #fff3e0;
+    background: #fff3e0;
     color: #ef6c00;
 }
 
 .badge.Libros {
-    background-color: #e8f5e9;
+    background: #e8f5e9;
     color: #2e7d32;
 }
 
 .badge.Duda {
-    background-color: #fff8e1;
+    background: #fff8e1;
     color: #ffa000;
     border: 1px solid #ffe082;
 }
 
-/* Alerta amarilla */
 .badge.Otros {
-    background-color: #eeeeee;
+    background: #eeeeee;
     color: #616161;
 }
 
 .badge-price {
-    background-color: #28a745;
+    background: #28a745;
     color: white;
     padding: 4px 8px;
     border-radius: 12px;
-    font-size: 0.8rem;
-    font-weight: bold;
     margin-left: 5px;
+    font-size: 0.8rem;
 }
 
 .badge-free {
-    background-color: #6c757d;
+    background: #6c757d;
     color: white;
     padding: 4px 8px;
     border-radius: 12px;
-    font-size: 0.7rem;
     margin-left: 5px;
+    font-size: 0.7rem;
 }
 
-/* Acciones */
 .card-actions a {
     display: block;
     padding: 10px;
@@ -373,12 +346,10 @@ select {
     border: none;
     color: #dc3545;
     cursor: pointer;
-    font-size: 1.1rem;
     padding: 5px;
-    width: auto;
 }
 
-/* RESPONSIVE PRO (MÓVIL) */
+/* MÓVIL PRO */
 @media (max-width: 768px) {
     .split-screen {
         flex-direction: column;
