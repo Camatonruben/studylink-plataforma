@@ -22,14 +22,41 @@ const CAT_TIENDA = ['Tecnologia', 'Papeleria', 'Otros'];
 const CAT_FORO = ['Perdidos', 'Programacion', 'Calculo', 'Redes', 'General', 'Libros'];
 
 let modoActual = 'tienda';
-let todosLosPosts = []; // Guardaremos los posts aquí para el buscador
+let todosLosPosts = [];
 
 onAuthStateChanged(auth, (user) => {
     if (!user) window.location.href = "index.html";
     else inicializarModo('tienda');
 });
 
-// --- CAMBIO DE MODO ---
+// --- 1. LÓGICA DEL MODAL (VENTANA EMERGENTE) ---
+// Definimos las funciones globales para usarlas en el HTML
+window.abrirModal = function () {
+    const modal = document.getElementById('modalOverlay');
+    if (modal) modal.classList.add('active'); // Usamos clases para mejor control
+}
+
+window.cerrarModal = function () {
+    const modal = document.getElementById('modalOverlay');
+    if (modal) modal.classList.remove('active');
+}
+
+// Evento para el botón de Vender (Asegúrate que el botón en HTML tenga id="btnAbrirModal")
+const btnAbrir = document.getElementById('btnAbrirModal');
+if (btnAbrir) {
+    btnAbrir.addEventListener('click', window.abrirModal);
+}
+
+// Cerrar al hacer clic fuera
+const modalOverlay = document.getElementById('modalOverlay');
+if (modalOverlay) {
+    modalOverlay.addEventListener('click', (e) => {
+        if (e.target === modalOverlay) window.cerrarModal();
+    });
+}
+
+
+// --- 2. CAMBIO DE MODO ---
 window.cambiarModo = function (modo) {
     modoActual = modo;
     document.getElementById('tabTienda').className = modo === 'tienda' ? 'tab-btn active' : 'tab-btn';
@@ -46,24 +73,22 @@ window.cambiarModo = function (modo) {
 
     if (modo === 'tienda') {
         camposVenta.style.display = 'grid';
-        banner.style.display = 'flex';
-        heroStore.style.display = 'block';
+        if (banner) banner.style.display = 'flex';
+        if (heroStore) heroStore.style.display = 'block';
         tituloForm.innerText = "🚀 Publicar Producto";
         tituloMuro.innerText = "📦 Mercado Estudiantil";
 
-        // ACTIVAR GRID (DISEÑO AMAZON)
         postsContainer.classList.add('store-layout');
 
         selectCat.innerHTML = `<option value="" disabled selected>Categoría</option>` + CAT_TIENDA.map(c => `<option value="${c}">${c}</option>`).join('');
         filtrosDiv.innerHTML = `<button class="filter-btn active" onclick="filtrar('Todos')">Todo</button>` + CAT_TIENDA.map(c => `<button class="filter-btn" onclick="filtrar('${c}')">${c}</button>`).join('');
     } else {
         camposVenta.style.display = 'none';
-        banner.style.display = 'none';
-        heroStore.style.display = 'none';
+        if (banner) banner.style.display = 'none';
+        if (heroStore) heroStore.style.display = 'none';
         tituloForm.innerText = "❓ Publicar Duda o Aporte";
         tituloMuro.innerText = "💬 Foro Académico";
 
-        // DESACTIVAR GRID (VOLVER A LISTA NORMAL)
         postsContainer.classList.remove('store-layout');
 
         selectCat.innerHTML = `<option value="" disabled selected>Tema</option>` + CAT_FORO.map(c => `<option value="${c}">${c === 'Perdidos' ? '🚨 OBJETOS PERDIDOS' : c}</option>`).join('');
@@ -74,22 +99,21 @@ window.cambiarModo = function (modo) {
 
 function inicializarModo(modo) { window.cambiarModo(modo); }
 
-// --- FUNCIÓN BUSCADOR ---
+// --- 3. BUSCADOR ---
 window.buscarPosts = function () {
     const texto = document.getElementById('searchInput').value.toLowerCase();
     const filtroCategoria = document.querySelector('.filter-btn.active').innerText;
     const catReal = filtroCategoria === 'Todo' ? 'Todos' : filtroCategoria;
-
     renderizarPosts(todosLosPosts, catReal, texto);
 }
 
 
-// --- SUBIR ---
+// --- 4. SUBIR ---
 const uploadForm = document.getElementById('uploadForm');
 if (uploadForm) {
     uploadForm.addEventListener('submit', async (e) => {
         e.preventDefault();
-        const btn = uploadForm.querySelector('button');
+        const btn = uploadForm.querySelector('button[type="submit"]'); // Selector más específico
         const fileInput = document.getElementById('fileInput');
 
         const precioVal = modoActual === 'tienda' ? document.getElementById('precioApunte').value : 0;
@@ -124,22 +148,19 @@ if (uploadForm) {
 
             alert("¡Publicado!");
             uploadForm.reset();
-
-            // Si tienes la función cerrarModal implementada, descomenta esto:
-            if (window.cerrarModal) window.cerrarModal();
-
+            window.cerrarModal(); // CERRAR MODAL AL TERMINAR
             cargarAportes('Todos');
         } catch (error) {
             console.error(error);
             alert("Error al subir");
         } finally {
             btn.disabled = false;
-            btn.innerText = "Publicar";
+            btn.innerText = "Publicar Ahora";
         }
     });
 }
 
-// --- DAR LIKE ---
+// --- 5. DAR LIKE ---
 window.darLike = async function (idDoc, tipo) {
     const yaVoto = localStorage.getItem(`voto_${idDoc}`);
     if (yaVoto) {
@@ -150,20 +171,23 @@ window.darLike = async function (idDoc, tipo) {
         const docRef = doc(db, "aportes", idDoc);
         await updateDoc(docRef, { likes: increment(1) });
         localStorage.setItem(`voto_${idDoc}`, "true");
-        // Recargar vista actual
+
+        // Recargar manteniendo vista
         const texto = document.getElementById('searchInput').value.toLowerCase();
-        const filtroCategoria = document.querySelector('.filter-btn.active').innerText;
-        const catReal = filtroCategoria === 'Todo' ? 'Todos' : filtroCategoria;
+        const btnActivo = document.querySelector('.filter-btn.active');
+        const filtroCat = btnActivo ? btnActivo.innerText : 'Todo';
+        const catReal = filtroCat === 'Todo' ? 'Todos' : filtroCat;
+
         cargarAportes(catReal);
 
     } catch (error) { console.error(error); }
 }
 
 
-// --- CARGAR DATOS ---
+// --- 6. CARGAR DATOS ---
 async function cargarAportes(filtro) {
     const container = document.getElementById('postsContainer');
-    container.innerHTML = "<p>Cargando catálogo...</p>";
+    container.innerHTML = "<p style='grid-column: 1/-1; text-align:center;'>Cargando catálogo...</p>";
 
     const q = query(collection(db, "aportes"), orderBy("fecha", "desc"));
     const snapshot = await getDocs(q);
@@ -182,52 +206,47 @@ async function cargarAportes(filtro) {
     renderizarPosts(todosLosPosts, filtro, "");
 }
 
-// --- RENDERIZAR CON PUBLICIDAD ---
+// --- 7. RENDERIZAR CON PUBLICIDAD ---
 function renderizarPosts(listaPosts, filtroCategoria, textoBusqueda) {
     const container = document.getElementById('postsContainer');
     const categoriasValidas = modoActual === 'tienda' ? CAT_TIENDA : CAT_FORO;
 
     container.innerHTML = "";
     let hayPosts = false;
-    let contadorVisible = 0; // Contador para saber cuándo meter publicidad
+    let contadorVisible = 0;
 
     listaPosts.forEach((item) => {
         const data = item.data;
 
-        // 1. Filtros
         if (!categoriasValidas.includes(data.categoria)) return;
         if (filtroCategoria !== 'Todos' && data.categoria !== filtroCategoria) return;
         if (textoBusqueda && !data.titulo.toLowerCase().includes(textoBusqueda) && !data.descripcion.toLowerCase().includes(textoBusqueda)) return;
 
         hayPosts = true;
 
-        // --- INYECCIÓN DE PUBLICIDAD (CADA 3 POSTS) ---
+        // PUBLICIDAD CADA 3
         if (contadorVisible > 0 && contadorVisible % 3 === 0) {
             container.innerHTML += `
                 <div class="card ad-card" style="border:1px solid #ffecb3; background: linear-gradient(to bottom right, #fff, #fff8e1);">
                     <div style="background:#ff9800; color:white; padding:2px 8px; border-radius:4px; font-size:0.75rem; font-weight:bold; width:fit-content; margin-bottom:5px;">📢 Publicidad</div>
                     <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" class="card-image-preview" style="height:120px; object-fit:cover;">
-                    <h3>¡Copiadora "El Veloz"!</h3>
-                    <p style="font-size:0.9rem; color:#555;">Copias a 2 centavos frente a la Facultad. ¡Anillado gratis!</p>
+                    <h3 style="font-size:1rem;">¡Copiadora "El Veloz"!</h3>
+                    <p style="font-size:0.8rem; color:#555;">Copias a 2ctvs frente a la Facultad.</p>
                     <div class="card-actions" style="margin-top:10px;">
-                        <a href="#" style="background:#ff9800; color:white; display:block; text-align:center; padding:10px; border-radius:5px; text-decoration:none;">Ver Promoción</a>
+                        <a href="#" style="background:#ff9800; color:white; display:block; text-align:center; padding:8px; border-radius:5px; text-decoration:none; font-size:0.9rem;">Ver Promoción</a>
                     </div>
                 </div>
             `;
         }
         contadorVisible++;
-        // ----------------------------------------------
 
         const totalVotos = data.likes || 0;
         const puntos = item.reputacion;
-
-        // BADGES
         let statusBadge = '';
         if (modoActual === 'tienda' && puntos >= 5) statusBadge = `<span class="verified-badge">✅ Verificado</span>`;
         else if (modoActual === 'foro' && puntos >= 10) statusBadge = `<span class="user-medal">🏆</span>`;
         else if (modoActual === 'foro' && puntos >= 3) statusBadge = `<span class="user-medal">🥈</span>`;
 
-        // BOTONES
         let btnInteraccion = '';
         const esMio = auth.currentUser && auth.currentUser.email === data.usuario;
 
@@ -242,7 +261,6 @@ function renderizarPosts(listaPosts, filtroCategoria, textoBusqueda) {
             btnInteraccion = `<span style="font-size:0.8rem; color:#888;">${icono} ${totalVotos}</span>`;
         }
 
-        // VISUAL
         let visual = data.tipo === 'imagen'
             ? `<img src="${data.archivo}" class="card-image-preview">`
             : `<div style="text-align:center; padding:20px; background:#f8f9fa;"><i class="fas fa-file-pdf" style="font-size:3rem; color:#dc3545;"></i></div>`;
@@ -254,14 +272,14 @@ function renderizarPosts(listaPosts, filtroCategoria, textoBusqueda) {
         if (modoActual === 'tienda') {
             etiqueta = data.precio > 0 ? `<span class="badge-price">$${data.precio}</span>` : `<span class="badge-free">GRATIS</span>`;
             accion = data.precio > 0
-                ? `<a href="https://wa.me/593${num}?text=Hola, vi en StudyLink: ${data.titulo}" target="_blank" style="background:#f0c14b; color:#111; border:1px solid #a88734;">Comprar en WhatsApp</a>`
-                : `<a href="${data.archivo}" target="_blank" style="background:#007bff; color:white;">Descargar</a>`;
+                ? `<a href="https://wa.me/593${num}?text=Hola, vi en StudyLink: ${data.titulo}" target="_blank" style="background:#f0c14b; color:#111; border:1px solid #a88734; display:block; text-align:center; padding:8px; border-radius:5px; text-decoration:none;">Comprar en WhatsApp</a>`
+                : `<a href="${data.archivo}" target="_blank" style="background:#007bff; color:white; display:block; text-align:center; padding:8px; border-radius:5px; text-decoration:none;">Descargar</a>`;
         } else {
             etiqueta = `<span class="badge ${data.categoria}">${data.categoria}</span>`;
             if (data.categoria === 'Perdidos') {
-                accion = `<a href="https://wa.me/${num}?text=Encontré tu ${data.titulo}" target="_blank" style="background:#d32f2f; color:white;">¡Es mío!</a>`;
+                accion = `<a href="https://wa.me/${num}?text=Encontré tu ${data.titulo}" target="_blank" style="background:#d32f2f; color:white; display:block; text-align:center; padding:8px; border-radius:5px; text-decoration:none;">¡Es mío!</a>`;
             } else {
-                accion = `<a href="${data.archivo}" target="_blank" style="background:#f0f7ff; color:#007bff; border:1px solid #007bff;">Ver Aporte</a>`;
+                accion = `<a href="${data.archivo}" target="_blank" style="background:#f0f7ff; color:#007bff; border:1px solid #007bff; display:block; text-align:center; padding:8px; border-radius:5px; text-decoration:none;">Ver Aporte</a>`;
             }
         }
 

@@ -623,52 +623,42 @@ select {
     text-overflow: ellipsis;
 }
 
-/* --- ESTILOS DE LA VENTANA MODAL (POPUP) --- */
-
+/* --- ESTILOS DE LA VENTANA MODAL (Corregido) --- */
 .modal-overlay {
     display: none;
-    /* Oculto por defecto */
+    /* ¡Esto es vital! Oculto por defecto */
     position: fixed;
-    z-index: 1000;
-    /* Encima de todo */
+    /* Fijo en la pantalla, no al final de la página */
+    z-index: 10000;
+    /* Muy por encima de todo */
     left: 0;
     top: 0;
     width: 100%;
     height: 100%;
     background-color: rgba(0, 0, 0, 0.6);
-    /* Fondo negro transparente */
     backdrop-filter: blur(5px);
-    /* Efecto borroso moderno */
     align-items: center;
     justify-content: center;
-    animation: fadeIn 0.3s;
+}
+
+/* Cuando le agregamos la clase 'active' con JS, se mostrará */
+.modal-overlay.active {
+    display: flex;
+    /* Se convierte en flex para centrar */
 }
 
 .modal-content {
     background-color: white;
-    padding: 30px;
+    padding: 20px;
     border-radius: 15px;
     width: 90%;
     max-width: 500px;
+    max-height: 90vh;
+    /* Para que no sea más alto que la pantalla */
+    overflow-y: auto;
+    /* Scroll interno si es muy alto */
     position: relative;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-    animation: slideUp 0.3s;
-}
-
-/* Botón X para cerrar */
-.close-modal {
-    position: absolute;
-    top: 15px;
-    right: 20px;
-    font-size: 28px;
-    font-weight: bold;
-    color: #aaa;
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-.close-modal:hover {
-    color: #333;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
 }
 
 /* Botón "Vender" del Menú */
