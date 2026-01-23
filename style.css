@@ -1,9 +1,11 @@
-/* style.css - Diseño Final */
+/* style.css - VERSIÓN FINAL UNIFICADA */
 
+/* --- 1. CONFIGURACIÓN GENERAL --- */
 body {
     margin: 0;
     padding: 0;
     font-family: 'Poppins', sans-serif;
+    /* Si no carga, usa sans-serif */
     background-color: #f0f2f5;
     color: #333;
 }
@@ -13,135 +15,28 @@ h2,
 h3 {
     font-weight: 600;
     color: #1a1a1a;
+    margin: 0 0 10px 0;
 }
 
 p {
     color: #666;
     line-height: 1.6;
+    margin: 0 0 10px 0;
 }
 
+/* Botones Generales */
 button {
-    padding: 12px 20px;
-    border: none;
-    border-radius: 8px;
-    font-size: 1rem;
-    font-weight: 600;
     cursor: pointer;
-    transition: 0.3s;
+    transition: all 0.2s ease;
+    font-family: inherit;
+    border: none;
 }
 
-button[type="submit"],
-.btn-primary {
-    background-color: #007bff;
-    color: white;
-    width: 100%;
-    box-shadow: 0 4px 6px rgba(0, 123, 255, 0.2);
-}
-
-button[type="submit"]:hover {
-    background-color: #0056b3;
-    transform: translateY(-2px);
-}
-
-/* LOGIN */
-.split-screen {
-    display: flex;
-    height: 100vh;
-    width: 100%;
-    background-color: white;
-}
-
-.left-panel {
-    flex: 1;
-    background: linear-gradient(rgba(0, 50, 100, 0.8), rgba(0, 30, 60, 0.9)), url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1351&q=80');
-    background-size: cover;
-    background-position: center;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: white;
-    padding: 40px;
-}
-
-.left-panel .content {
-    max-width: 400px;
-}
-
-.left-panel h1 {
-    font-size: 3rem;
-    margin-bottom: 10px;
-    color: white;
-}
-
-.left-panel p {
-    color: rgba(255, 255, 255, 0.9);
-    font-size: 1.1rem;
-}
-
-.right-panel {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 40px;
-}
-
-.login-container {
-    width: 100%;
-    max-width: 380px;
-}
-
-.login-container form {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-}
-
-.input-group {
-    width: 100%;
-    margin-bottom: 15px;
-}
-
-input,
-textarea {
-    width: 100%;
-    padding: 12px 15px;
-    margin-top: 5px;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    background-color: #f9f9f9;
-    box-sizing: border-box;
-}
-
-.divider {
-    width: 100%;
-    text-align: center;
-    margin: 15px 0;
-    color: #aaa;
-    display: flex;
-    align-items: center;
-}
-
-.divider::before,
-.divider::after {
-    content: "";
-    flex: 1;
-    height: 1px;
-    background: #e0e0e0;
-    margin: 0 10px;
-}
-
-.secondary {
-    background-color: white;
-    border: 2px solid #eee;
-    color: #555;
-    width: 100%;
-}
-
-/* APP */
+/* --- 2. BARRA DE NAVEGACIÓN --- */
 nav {
-    background: white;
-    padding: 15px 40px;
+    background-color: white;
+    padding: 15px 5%;
+    /* 5% de margen a los lados */
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -152,116 +47,203 @@ nav {
 }
 
 nav .logo {
-    font-size: 1.2rem;
-    font-weight: 700;
+    font-size: 1.3rem;
+    font-weight: 800;
     color: #007bff;
-}
-
-.main-container {
-    max-width: 900px;
-    margin: 30px auto;
-    padding: 0 20px;
-}
-
-/* Banner de Seguridad */
-.security-banner {
-    background-color: #fff3cd;
-    border: 1px solid #ffeeba;
-    color: #856404;
-    padding: 15px;
-    border-radius: 10px;
-    margin-bottom: 30px;
     display: flex;
     align-items: center;
+    gap: 8px;
+}
+
+.nav-actions {
+    display: flex;
     gap: 15px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    align-items: center;
 }
 
-.security-icon {
-    font-size: 1.5rem;
+/* Botón Vender (Verde) */
+.btn-sell-nav {
+    background-color: #28a745;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 10px rgba(40, 167, 69, 0.2);
 }
 
-.security-text small {
-    display: block;
-    margin-top: 5px;
-    opacity: 0.8;
+.btn-sell-nav:hover {
+    background-color: #218838;
+    transform: translateY(-1px);
 }
 
-.upload-section {
+.btn-logout {
+    background: transparent;
+    border: 1px solid #dc3545;
+    color: #dc3545;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.btn-logout:hover {
+    background: #dc3545;
+    color: white;
+}
+
+
+/* --- 3. PESTAÑAS (SWITCH TIENDA/FORO) --- */
+.app-tabs {
+    display: flex;
+    justify-content: center;
     background: white;
-    padding: 30px;
-    border-radius: 16px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
-    margin-bottom: 40px;
+    padding: 0;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.02);
+    margin-bottom: 20px;
 }
 
-.form-grid {
-    display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: 15px;
+.tab-btn {
+    background: transparent;
+    padding: 15px 30px;
+    font-size: 1rem;
+    color: #666;
+    border-bottom: 3px solid transparent;
+    border-radius: 0;
 }
 
-select {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    background: #f9f9f9;
+.tab-btn:hover {
+    color: #007bff;
+    background: #f8f9fa;
 }
 
-.file-input-wrapper {
-    background-color: #f8f9fa;
-    padding: 15px;
-    border-radius: 8px;
-    border: 2px dashed #ddd;
+.tab-btn.active {
+    color: #007bff;
+    border-bottom: 3px solid #007bff;
+    font-weight: 700;
+}
+
+/* --- 4. CONTENEDOR PRINCIPAL --- */
+.main-container {
+    max-width: 1000px;
+    /* Un poco más ancho para el Grid */
+    margin: 0 auto;
+    padding: 0 20px 40px 20px;
+}
+
+
+/* --- 5. HÉROES Y BANNERS --- */
+.hero-store {
+    background: linear-gradient(135deg, #232f3e 0%, #37475a 100%);
+    /* Amazon Dark */
+    color: white;
+    padding: 40px;
+    border-radius: 12px;
+    margin-bottom: 30px;
     text-align: center;
-    margin: 20px 0;
-    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
 }
 
-/* Feed */
+.hero-store h2 {
+    color: #febd69;
+    font-size: 2rem;
+}
+
+.hero-store p {
+    color: #ddd;
+    font-size: 1.1rem;
+}
+
+
+/* --- 6. CABECERA DEL MURO (BUSCADOR Y FILTROS) --- */
 .feed-header {
+    margin-bottom: 20px;
+}
+
+.search-bar-container {
+    position: relative;
+    margin: 20px 0;
+}
+
+.search-bar-container input {
+    width: 100%;
+    padding: 12px 20px 12px 45px;
+    border-radius: 30px;
+    border: 1px solid #ddd;
+    font-size: 1rem;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
+    box-sizing: border-box;
+    /* Importante para que no se salga */
+}
+
+.search-bar-container i {
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #888;
+}
+
+.filter-buttons {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 25px;
-    flex-wrap: wrap;
     gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 15px;
 }
 
 .filter-btn {
     background: white;
-    border: 1px solid #ddd;
-    padding: 6px 12px;
+    border: 1px solid #e0e0e0;
+    padding: 6px 15px;
     border-radius: 20px;
-    font-size: 0.85rem;
+    font-size: 0.9rem;
+    color: #555;
 }
 
-.filter-btn.active,
 .filter-btn:hover {
+    background: #f5f5f5;
+}
+
+.filter-btn.active {
     background-color: #007bff;
     color: white;
     border-color: #007bff;
 }
 
+
+/* --- 7. GRID DE PRODUCTOS (LAYOUT) --- */
+
+/* Contenedor Grid (Se activa con JS .store-layout) */
 .posts-grid {
-    display: grid;
+    display: flex;
+    flex-direction: column;
+    /* Por defecto lista (Foro) */
     gap: 20px;
 }
 
+.posts-grid.store-layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    /* Columnas automáticas */
+    align-items: start;
+}
+
+/* Tarjeta Base */
 .card {
     background: white;
-    padding: 25px;
+    padding: 20px;
     border-radius: 12px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-    border-left: 4px solid transparent;
-    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: 1px solid #f0f0f0;
+    display: flex;
+    flex-direction: column;
 }
 
 .card:hover {
     transform: translateY(-3px);
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
-    border-left: 4px solid #007bff;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
 }
 
 .card-image-preview {
@@ -273,14 +255,29 @@ select {
     border: 1px solid #eee;
 }
 
-/* Badges */
+/* Ajustes específicos para Modo Tienda (Grid) */
+.store-layout .card {
+    height: 100%;
+    /* Igualar alturas */
+}
+
+.store-layout .card h3 {
+    font-size: 1.1rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    /* Puntos suspensivos si es largo */
+}
+
+
+/* --- 8. BADGES Y ETIQUETAS --- */
 .badge {
     display: inline-block;
     padding: 4px 10px;
-    border-radius: 12px;
+    border-radius: 6px;
     font-size: 0.75rem;
-    font-weight: 600;
-    margin-bottom: 10px;
+    font-weight: 700;
+    margin-bottom: 5px;
 }
 
 .badge.Tecnologia {
@@ -293,48 +290,127 @@ select {
     color: #ef6c00;
 }
 
-.badge.Libros {
-    background: #e8f5e9;
-    color: #2e7d32;
+.badge.Perdidos {
+    background: #ffebee;
+    color: #c62828;
+    border: 1px solid #ffcdd2;
+    animation: palpito 2s infinite;
 }
 
-.badge.Duda {
-    background: #fff8e1;
-    color: #ffa000;
-    border: 1px solid #ffe082;
+.badge.Programacion {
+    background: #212529;
+    color: #00ff00;
 }
 
-.badge.Otros {
-    background: #eeeeee;
-    color: #616161;
+.badge.Calculo {
+    background: #e8eaf6;
+    color: #283593;
 }
 
+/* Precios */
 .badge-price {
     background: #28a745;
     color: white;
-    padding: 4px 8px;
-    border-radius: 12px;
-    margin-left: 5px;
-    font-size: 0.8rem;
+    padding: 3px 8px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: bold;
 }
 
 .badge-free {
     background: #6c757d;
     color: white;
-    padding: 4px 8px;
-    border-radius: 12px;
-    margin-left: 5px;
-    font-size: 0.7rem;
+    padding: 3px 8px;
+    border-radius: 10px;
+    font-size: 0.75rem;
 }
 
+/* Rangos de Usuario */
+.verified-badge {
+    background: #e8f5e9;
+    color: #2e7d32;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    border: 1px solid #c8e6c9;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    margin-left: 5px;
+}
+
+.user-medal {
+    font-size: 1.2rem;
+    margin-left: 5px;
+    cursor: help;
+}
+
+/* Animación de alerta */
+@keyframes palpito {
+    0% {
+        box-shadow: 0 0 0 0 rgba(198, 40, 40, 0.4);
+    }
+
+    70% {
+        box-shadow: 0 0 0 6px rgba(198, 40, 40, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(198, 40, 40, 0);
+    }
+}
+
+
+/* --- 9. BOTONES DE ACCIÓN (ESTRELLAS / LIKES) --- */
+
+/* Corazón (Foro) */
+.btn-like {
+    background: transparent;
+    border: 1px solid #ef5350;
+    color: #ef5350;
+    padding: 4px 10px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.9rem;
+}
+
+.btn-like:hover {
+    background: #ffebee;
+}
+
+/* Estrella (Tienda) */
+.btn-star {
+    background: transparent;
+    border: 1px solid #ffca28;
+    color: #ffca28;
+    padding: 4px 10px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.btn-star:hover {
+    background: #fff8e1;
+}
+
+/* Botones de Links (Whatsapp/Descargar) */
 .card-actions a {
     display: block;
+    text-align: center;
     padding: 10px;
-    border-radius: 5px;
+    border-radius: 6px;
     text-decoration: none;
     font-weight: 600;
-    text-align: center;
-    transition: 0.2s;
+    margin-top: auto;
+    /* Empuja el botón al fondo de la tarjeta */
+    font-size: 0.9rem;
+    transition: opacity 0.2s;
 }
 
 .card-actions a:hover {
@@ -342,387 +418,172 @@ select {
 }
 
 .btn-delete {
-    background: transparent;
-    border: none;
     color: #dc3545;
-    cursor: pointer;
+    background: none;
+    font-size: 1.1rem;
     padding: 5px;
 }
 
-/* MÓVIL PRO */
-@media (max-width: 768px) {
-    .split-screen {
-        flex-direction: column;
-        background-color: #eef2f6;
-    }
-
-    .left-panel {
-        display: flex;
-        flex: 0 0 35vh;
-        padding: 20px;
-        align-items: flex-end;
-        justify-content: flex-start;
-    }
-
-    .left-panel p {
-        display: none;
-    }
-
-    .left-panel h1 {
-        font-size: 1.8rem;
-        margin-bottom: 0;
-    }
-
-    .right-panel {
-        flex: 1;
-        border-top-left-radius: 30px;
-        border-top-right-radius: 30px;
-        background: white;
-        margin-top: -25px;
-        padding: 30px 20px;
-        align-items: flex-start;
-        box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.1);
-    }
-
-    nav {
-        padding: 15px;
-        flex-direction: column;
-        gap: 10px;
-    }
-
-    .form-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .security-banner {
-        flex-direction: column;
-        text-align: center;
-    }
+.btn-delete:hover {
+    color: #a71d2a;
 }
 
-/* ESTILOS NUEVOS PARA PESTAÑAS (TABS) */
-.app-tabs {
-    display: flex;
-    justify-content: center;
-    background: white;
-    padding: 10px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
-    gap: 15px;
-}
 
-.tab-btn {
-    background: transparent;
-    border: none;
-    padding: 10px 20px;
-    font-size: 1.1rem;
-    color: #666;
-    border-bottom: 3px solid transparent;
-    border-radius: 0;
-    /* Cuadrado abajo */
-    cursor: pointer;
-    width: auto;
-    /* No ocupa todo el ancho */
-}
-
-.tab-btn:hover {
-    color: #007bff;
-    background: transparent;
-}
-
-.tab-btn.active {
-    color: #007bff;
-    border-bottom: 3px solid #007bff;
-    font-weight: bold;
-}
-
-/* Ocultar elementos visualmente pero mantenerlos en el DOM */
-.hidden {
-    display: none !important;
-}
-
-/* --- AGREGAR AL FINAL DE STYLE.CSS --- */
-
-/* Categoría Objetos Perdidos (Rojo Urgente) */
-.badge.Perdidos {
-    background-color: #ffebee;
-    color: #d32f2f;
-    border: 1px solid #ffcdd2;
-    animation: palpito 2s infinite;
-    /* Efecto visual de alerta */
-}
-
-@keyframes palpito {
-    0% {
-        box-shadow: 0 0 0 0 rgba(211, 47, 47, 0.4);
-    }
-
-    70% {
-        box-shadow: 0 0 0 6px rgba(211, 47, 47, 0);
-    }
-
-    100% {
-        box-shadow: 0 0 0 0 rgba(211, 47, 47, 0);
-    }
-}
-
-/* Estilo de la Medalla de Gamificación */
-.user-medal {
-    margin-left: 5px;
-    font-size: 1.1rem;
-    cursor: help;
-    /* Muestra interrogación al pasar el mouse */
-}
-
-/* Agrega esto al final de tu style.css */
-
-/* Botón de Like */
-.btn-like {
-    background: transparent;
-    border: 1px solid #ffcdd2;
-    color: #d32f2f;
-    padding: 4px 10px;
-    border-radius: 20px;
-    cursor: pointer;
-    transition: 0.2s;
-    font-size: 0.9rem;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    width: auto;
-    /* Para que no ocupe todo el ancho */
-}
-
-.btn-like:hover {
-    background-color: #ffebee;
-    transform: scale(1.05);
-}
-
-.btn-like:active {
-    transform: scale(0.95);
-}
-
-/* Ajuste para que los botones de borrar y like se alineen bien */
-.card-header-actions {
-    display: flex;
-    gap: 10px;
-}
-
-/* --- NUEVOS ESTILOS TIENDA Y ESTRELLAS --- */
-
-/* Botón de Estrella (Tienda) */
-.btn-star {
-    background: transparent;
-    border: 1px solid #ffc107;
-    color: #ffc107;
-    /* Amarillo Oro */
-    padding: 4px 10px;
-    border-radius: 20px;
-    cursor: pointer;
-    transition: 0.2s;
-    font-size: 0.9rem;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    font-weight: 600;
-    width: auto;
-}
-
-.btn-star:hover {
-    background-color: #fff8e1;
-    transform: scale(1.05);
-}
-
-/* Sello de Vendedor Verificado (Amazon Style) */
-.verified-badge {
-    color: #2e7d32;
-    /* Verde éxito */
-    font-size: 0.8rem;
-    font-weight: bold;
-    display: flex;
-    align-items: center;
-    gap: 3px;
-    background: #e8f5e9;
-    padding: 2px 6px;
-    border-radius: 4px;
-    margin-left: 5px;
-    border: 1px solid #c8e6c9;
-}
-
-/* --- ESTILOS MARKETPLACE TIPO AMAZON --- */
-
-/* 1. Banner Hero */
-.hero-store {
-    background: linear-gradient(135deg, #232f3e 0%, #37475a 100%);
-    /* Colores Amazon Dark */
-    color: white;
-    padding: 30px;
-    border-radius: 12px;
-    margin-bottom: 25px;
-    text-align: center;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-}
-
-.hero-store h2 {
-    color: #febd69;
-    margin: 0;
-}
-
-/* Amarillo Amazon */
-
-/* 2. Buscador Moderno */
-.search-bar-container {
-    width: 100%;
-    margin: 15px 0;
-    position: relative;
-}
-
-.search-bar-container input {
-    width: 100%;
-    padding: 12px 15px 12px 40px;
-    /* Espacio para el icono */
-    border-radius: 25px;
-    border: 1px solid #ddd;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
-}
-
-.search-bar-container i {
-    position: absolute;
-    left: 15px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: #999;
-}
-
-/* 3. GRID DE PRODUCTOS (Modo Tienda) */
-.posts-grid.store-layout {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    /* Tarjetas automáticas */
-    gap: 20px;
-}
-
-/* Ajuste de tarjeta para que se vea bien pequeña */
-.store-layout .card {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    /* Misma altura todas */
-}
-
-.store-layout .card-image-preview {
-    height: 150px;
-    /* Imagen más cuadrada */
-}
-
-.store-layout h3 {
-    font-size: 1.1rem;
-    margin-bottom: 5px;
-    /* Cortar título si es muy largo */
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-/* --- ESTILOS DE LA VENTANA MODAL (Corregido) --- */
+/* --- 10. VENTANA MODAL (EL POPUP) --- */
 .modal-overlay {
     display: none;
-    /* ¡Esto es vital! Oculto por defecto */
+    /* Oculto por defecto */
     position: fixed;
-    /* Fijo en la pantalla, no al final de la página */
-    z-index: 10000;
-    /* Muy por encima de todo */
-    left: 0;
     top: 0;
+    left: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(0, 0, 0, 0.6);
-    backdrop-filter: blur(5px);
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    z-index: 9999;
     align-items: center;
     justify-content: center;
 }
 
-/* Cuando le agregamos la clase 'active' con JS, se mostrará */
+/* Clase active para mostrarlo con JS */
 .modal-overlay.active {
     display: flex;
-    /* Se convierte en flex para centrar */
 }
 
 .modal-content {
-    background-color: white;
-    padding: 20px;
-    border-radius: 15px;
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
     width: 90%;
     max-width: 500px;
     max-height: 90vh;
-    /* Para que no sea más alto que la pantalla */
+    /* Máximo 90% del alto de la pantalla */
     overflow-y: auto;
-    /* Scroll interno si es muy alto */
+    /* Scroll si es muy largo */
     position: relative;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
-}
-
-/* Botón "Vender" del Menú */
-.nav-actions {
-    display: flex;
-    gap: 10px;
-    align-items: center;
-}
-
-.btn-sell-nav {
-    background-color: #28a745;
-    /* Verde Dinero */
-    color: white;
-    border: none;
-    padding: 8px 15px;
-    border-radius: 20px;
-    font-weight: 600;
-    cursor: pointer;
-    box-shadow: 0 4px 10px rgba(40, 167, 69, 0.3);
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.btn-sell-nav:hover {
-    background-color: #218838;
-    transform: translateY(-2px);
-}
-
-.btn-logout {
-    background: transparent;
-    border: 1px solid #dc3545;
-    color: #dc3545;
-    padding: 6px 12px;
-}
-
-/* Animaciones */
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-    }
-
-    to {
-        opacity: 1;
-    }
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    animation: slideUp 0.3s ease;
 }
 
 @keyframes slideUp {
     from {
         transform: translateY(50px);
+        opacity: 0;
     }
 
     to {
         transform: translateY(0);
+        opacity: 1;
     }
 }
 
-/* Ajuste del banner mini dentro del modal */
-.security-banner-mini {
-    background: #fff3cd;
-    color: #856404;
-    padding: 10px;
-    border-radius: 5px;
-    margin: 10px 0;
-    font-size: 0.85rem;
+.close-modal {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 2rem;
+    color: #aaa;
+    cursor: pointer;
+    line-height: 0.8;
+}
+
+.close-modal:hover {
+    color: #333;
+}
+
+/* Estilos dentro del formulario Modal */
+.upload-section-modal h2 {
     text-align: center;
+    margin-bottom: 20px;
+    color: #007bff;
+}
+
+.form-grid {
+    display: grid;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #f9f9f9;
+    font-family: inherit;
+    box-sizing: border-box;
+    /* Vital para que no se salga */
+}
+
+.btn-primary {
+    background-color: #007bff;
+    color: white;
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 1rem;
+    margin-top: 15px;
+}
+
+.btn-primary:hover {
+    background-color: #0056b3;
+}
+
+.file-input-wrapper {
+    border: 2px dashed #ccc;
+    padding: 20px;
+    text-align: center;
+    border-radius: 8px;
+    cursor: pointer;
+    background: #fafafa;
+}
+
+
+/* --- 11. BOTÓN ADMIN FLOTANTE --- */
+.btn-admin-float {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #2c3e50;
+    color: #f1c40f;
+    padding: 12px 20px;
+    border-radius: 50px;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    border: 2px solid #f1c40f;
+    z-index: 1000;
+}
+
+.btn-admin-float:hover {
+    transform: scale(1.1);
+}
+
+
+/* --- 12. RESPONSIVE (CELULAR) --- */
+@media (max-width: 768px) {
+    nav {
+        padding: 15px;
+    }
+
+    .nav-actions .btn-sell-nav span {
+        display: none;
+    }
+
+    /* Ocultar texto "Vender" si es muy chico */
+    .hero-store h2 {
+        font-size: 1.5rem;
+    }
+
+    .posts-grid.store-layout {
+        grid-template-columns: 1fr;
+        /* 1 Columna en móvil */
+    }
+
+    .modal-content {
+        width: 95%;
+        padding: 20px;
+    }
 }

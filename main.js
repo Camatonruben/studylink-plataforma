@@ -7,6 +7,12 @@ import {
     sendEmailVerification,
     sendPasswordResetEmail
 } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+// --- NUEVO: IMPORTAR FIRESTORE PARA GUARDAR ROL ---
+import {
+    getFirestore,
+    doc,
+    setDoc
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
 // CONFIGURACIÓN FIREBASE
 const firebaseConfig = {
@@ -21,6 +27,7 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
+const db = getFirestore(app); // <--- NUEVO: INICIALIZAR DB
 
 // --- 1. SISTEMA DE NAVEGACIÓN (SWITCH) ---
 const boxLogin = document.getElementById('loginBox');
@@ -87,7 +94,7 @@ formLogin.addEventListener('submit', async (e) => {
     }
 });
 
-// --- 4. REGISTRO ---
+// --- 4. REGISTRO (CON ROL GRATIS) ---
 const formRegister = document.getElementById('formRegister');
 const msgRegister = document.getElementById('msgRegister');
 
@@ -109,9 +116,16 @@ formRegister.addEventListener('submit', async (e) => {
         btnReg.disabled = true;
         btnReg.innerText = "Creando...";
 
+        // 1. Crear usuario Auth
         const userCredential = await createUserWithEmailAndPassword(auth, email, pass);
         const user = userCredential.user;
         await sendEmailVerification(user);
+
+        // 2. NUEVO: GUARDAR ROL 'FREE' EN BASE DE DATOS
+        await setDoc(doc(db, "usuarios", email), {
+            rol: 'free',
+            fechaRegistro: new Date()
+        });
 
         alert(`✅ Cuenta creada.\nHemos enviado un enlace a ${email}.`);
         formRegister.reset();
@@ -120,6 +134,7 @@ formRegister.addEventListener('submit', async (e) => {
         msgLogin.innerText = "Cuenta creada. Revisa tu correo.";
 
     } catch (error) {
+        console.error(error);
         if (error.code === 'auth/email-already-in-use') msgRegister.innerText = "Este correo ya está registrado.";
         else if (error.code === 'auth/weak-password') msgRegister.innerText = "La contraseña es muy corta.";
         else msgRegister.innerText = "Error: " + error.message;
