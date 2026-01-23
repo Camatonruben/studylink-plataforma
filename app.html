@@ -13,71 +13,86 @@
 
     <nav>
         <div class="logo">🎓 StudyLink</div>
-        <button id="btnLogout">Cerrar Sesión</button>
+        <div class="nav-actions">
+            <button id="btnAbrirModal" class="btn-sell-nav">
+                <i class="fas fa-plus-circle"></i> Vender / Publicar
+            </button>
+            <button id="btnLogout" class="btn-logout">Salir</button>
+        </div>
     </nav>
 
     <div class="app-tabs">
-        <button id="tabTienda" class="tab-btn active" onclick="cambiarModo('tienda')">
-            🏪 Kiosko Virtual
-        </button>
-        <button id="tabForo" class="tab-btn" onclick="cambiarModo('foro')">
-            💬 Foro Académico
-        </button>
+        <button id="tabTienda" class="tab-btn active" onclick="cambiarModo('tienda')">🏪 Kiosko Virtual</button>
+        <button id="tabForo" class="tab-btn" onclick="cambiarModo('foro')">💬 Foro Académico</button>
     </div>
 
     <div class="main-container">
 
-        <div id="bannerSeguridad" class="security-banner">
-            <div class="security-icon">🛡️</div>
-            <div class="security-text">
-                <strong>Modo Tienda:</strong> Verifica el producto antes de pagar.
-                <br><small>Las transacciones son responsabilidad de los estudiantes.</small>
-            </div>
-        </div>
-
-        <section class="upload-section">
-            <h2 id="tituloFormulario">🚀 Publicar Producto</h2>
-            <form id="uploadForm">
-
-                <div class="form-grid">
-                    <input type="text" id="tituloApunte" placeholder="Título (ej. Calculadora / Duda de Integrales)"
-                        required>
-                    <select id="categoriaApunte" required>
-                    </select>
-                </div>
-
-                <div id="camposVenta" class="form-grid" style="margin-top: 10px;">
-                    <div class="input-group">
-                        <input type="number" id="precioApunte" placeholder="Precio ($)" step="0.01" min="0">
-                    </div>
-                    <div class="input-group">
-                        <input type="tel" id="telefonoContacto" placeholder="WhatsApp (099...)">
-                    </div>
-                </div>
-
-                <textarea id="descripcionApunte" placeholder="Descripción..." rows="3"
-                    style="margin-top:10px;"></textarea>
-
-                <div class="file-input-wrapper">
-                    <i class="fas fa-cloud-upload-alt"></i>
-                    <label for="fileInput">Subir Foto o PDF</label>
-                    <input type="file" id="fileInput" accept=".pdf, image/*" required>
-                </div>
-
-                <button type="submit" class="btn-primary">Publicar</button>
-            </form>
-            <p id="uploadStatus"></p>
-        </section>
-
         <section class="feed-section">
+
+            <div id="heroStore" class="hero-store" style="display:none;">
+                <div class="hero-content">
+                    <h2>🔥 Ofertas Estudiantiles</h2>
+                    <p>Todo para tu semestre al mejor precio.</p>
+                </div>
+            </div>
+
             <div class="feed-header">
-                <h2 id="tituloMuro">📦 Últimos Productos</h2>
+                <h2 id="tituloMuro">📦 Mercado Estudiantil</h2>
+
+                <div class="search-bar-container">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Buscar..." onkeyup="buscarPosts()">
+                </div>
+
                 <div class="filter-buttons" id="contenedorFiltros"></div>
             </div>
 
             <div id="postsContainer" class="posts-grid"></div>
         </section>
 
+    </div>
+
+    <div id="modalOverlay" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-modal" onclick="cerrarModal()">&times;</span>
+
+            <section class="upload-section-modal">
+                <h2 id="tituloFormulario">🚀 Publicar</h2>
+                <form id="uploadForm">
+
+                    <div class="form-grid">
+                        <input type="text" id="tituloApunte" placeholder="Título (ej. Calculadora)" required>
+                        <select id="categoriaApunte" required></select>
+                    </div>
+
+                    <div id="camposVenta" class="form-grid" style="margin-top: 10px;">
+                        <div class="input-group">
+                            <input type="number" id="precioApunte" placeholder="Precio ($)" step="0.01" min="0">
+                        </div>
+                        <div class="input-group">
+                            <input type="tel" id="telefonoContacto" placeholder="WhatsApp (099...)">
+                        </div>
+                    </div>
+
+                    <textarea id="descripcionApunte" placeholder="Descripción detallada..." rows="3"
+                        style="margin-top:10px;"></textarea>
+
+                    <div id="bannerSeguridad" class="security-banner-mini" style="display:none;">
+                        <small>🛡️ Revisa tu producto antes de entregar.</small>
+                    </div>
+
+                    <div class="file-input-wrapper">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <label for="fileInput">Foto / PDF</label>
+                        <input type="file" id="fileInput" accept=".pdf, image/*" required>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Publicar Ahora</button>
+                </form>
+                <p id="uploadStatus"></p>
+            </section>
+        </div>
     </div>
 
     <script type="module" src="app.js"></script>

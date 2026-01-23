@@ -547,3 +547,192 @@ select {
     margin-left: 5px;
     border: 1px solid #c8e6c9;
 }
+
+/* --- ESTILOS MARKETPLACE TIPO AMAZON --- */
+
+/* 1. Banner Hero */
+.hero-store {
+    background: linear-gradient(135deg, #232f3e 0%, #37475a 100%);
+    /* Colores Amazon Dark */
+    color: white;
+    padding: 30px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.hero-store h2 {
+    color: #febd69;
+    margin: 0;
+}
+
+/* Amarillo Amazon */
+
+/* 2. Buscador Moderno */
+.search-bar-container {
+    width: 100%;
+    margin: 15px 0;
+    position: relative;
+}
+
+.search-bar-container input {
+    width: 100%;
+    padding: 12px 15px 12px 40px;
+    /* Espacio para el icono */
+    border-radius: 25px;
+    border: 1px solid #ddd;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.search-bar-container i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #999;
+}
+
+/* 3. GRID DE PRODUCTOS (Modo Tienda) */
+.posts-grid.store-layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    /* Tarjetas automáticas */
+    gap: 20px;
+}
+
+/* Ajuste de tarjeta para que se vea bien pequeña */
+.store-layout .card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    /* Misma altura todas */
+}
+
+.store-layout .card-image-preview {
+    height: 150px;
+    /* Imagen más cuadrada */
+}
+
+.store-layout h3 {
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+    /* Cortar título si es muy largo */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* --- ESTILOS DE LA VENTANA MODAL (POPUP) --- */
+
+.modal-overlay {
+    display: none;
+    /* Oculto por defecto */
+    position: fixed;
+    z-index: 1000;
+    /* Encima de todo */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    /* Fondo negro transparente */
+    backdrop-filter: blur(5px);
+    /* Efecto borroso moderno */
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.3s;
+}
+
+.modal-content {
+    background-color: white;
+    padding: 30px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 500px;
+    position: relative;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    animation: slideUp 0.3s;
+}
+
+/* Botón X para cerrar */
+.close-modal {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 28px;
+    font-weight: bold;
+    color: #aaa;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.close-modal:hover {
+    color: #333;
+}
+
+/* Botón "Vender" del Menú */
+.nav-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.btn-sell-nav {
+    background-color: #28a745;
+    /* Verde Dinero */
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(40, 167, 69, 0.3);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-sell-nav:hover {
+    background-color: #218838;
+    transform: translateY(-2px);
+}
+
+.btn-logout {
+    background: transparent;
+    border: 1px solid #dc3545;
+    color: #dc3545;
+    padding: 6px 12px;
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(50px);
+    }
+
+    to {
+        transform: translateY(0);
+    }
+}
+
+/* Ajuste del banner mini dentro del modal */
+.security-banner-mini {
+    background: #fff3cd;
+    color: #856404;
+    padding: 10px;
+    border-radius: 5px;
+    margin: 10px 0;
+    font-size: 0.85rem;
+    text-align: center;
+}
