@@ -37,7 +37,7 @@ onAuthStateChanged(auth, async (user) => {
     }
 });
 
-// --- 2. GESTIÓN DE RANGOS Y ROLES ---
+/// --- CARGAR ROL Y MOSTRAR EN NAV ---
 async function cargarDatosUsuario(email) {
     const docRef = doc(db, "usuarios", email);
     const docSnap = await getDoc(docRef);
@@ -45,12 +45,47 @@ async function cargarDatosUsuario(email) {
     if (docSnap.exists()) {
         datosUsuario = docSnap.data();
     } else {
-        // Si no tiene rol, lo creamos como free
         datosUsuario = { rol: 'free', fechaRegistro: new Date() };
         await setDoc(docRef, datosUsuario);
     }
 
-    // Si es ADMIN, mostrar botón secreto
+    // --- NUEVO: ACTUALIZAR PERFIL VISUAL EN NAV ---
+    const navProfile = document.getElementById('userProfileDisplay');
+    const navAvatar = document.getElementById('userAvatar');
+    const navName = document.getElementById('userName');
+    const navRank = document.getElementById('userRankBadge');
+
+    // 1. Mostrar contenedor
+    navProfile.style.display = 'flex';
+
+    // 2. Nombre (Tomamos lo que está antes del @)
+    const nombreCorto = email.split('@')[0];
+    navName.innerText = nombreCorto;
+
+    // 3. Avatar (Primera letra)
+    navAvatar.innerText = nombreCorto.charAt(0);
+
+    // Color aleatorio o fijo para el avatar (opcional, aquí uso morado fijo en CSS)
+    // Pero podemos cambiar el color según el rol también si quieres:
+    if (datosUsuario.rol === 'admin') navAvatar.style.backgroundColor = '#ff9800';
+    if (datosUsuario.rol === 'premium') navAvatar.style.backgroundColor = '#6200ea';
+
+    // 4. Badge de Rango
+    const rol = datosUsuario.rol;
+    if (rol === 'admin') {
+        navRank.innerText = "👑 ADMIN";
+        navRank.className = "rank-badge rank-admin";
+    } else if (rol === 'premium') {
+        navRank.innerText = "🌟 PREMIUM";
+        navRank.className = "rank-badge rank-premium";
+    } else {
+        navRank.innerText = "GRATIS";
+        navRank.className = "rank-badge rank-free";
+    }
+
+    // --- FIN LÓGICA VISUAL ---
+
+    // SI ES ADMIN, MOSTRAMOS EL PANEL SECRETO (Lógica anterior)
     if (datosUsuario.rol === 'admin') {
         mostrarPanelAdmin();
     }
