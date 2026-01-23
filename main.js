@@ -7,7 +7,6 @@ import {
     sendEmailVerification,
     sendPasswordResetEmail
 } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
-// --- NUEVO: IMPORTAR FIRESTORE PARA GUARDAR ROL ---
 import {
     getFirestore,
     doc,
@@ -27,7 +26,7 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
-const db = getFirestore(app); // <--- NUEVO: INICIALIZAR DB
+const db = getFirestore(app);
 
 // --- 1. SISTEMA DE NAVEGACIÓN (SWITCH) ---
 const boxLogin = document.getElementById('loginBox');
@@ -121,7 +120,7 @@ formRegister.addEventListener('submit', async (e) => {
         const user = userCredential.user;
         await sendEmailVerification(user);
 
-        // 2. NUEVO: GUARDAR ROL 'FREE' EN BASE DE DATOS
+        // 2. GUARDAR ROL 'FREE' EN BASE DE DATOS
         await setDoc(doc(db, "usuarios", email), {
             rol: 'free',
             fechaRegistro: new Date()

@@ -587,3 +587,18 @@ textarea {
         padding: 20px;
     }
 }
+
+/* --- CORRECCIÓN BOTÓN ADMIN EN MÓVIL --- */
+@media (max-width: 768px) {
+    .btn-admin-float {
+        bottom: 90px !important;
+        /* Lo subimos para que no lo tape la barra del iPhone/Android */
+        right: 15px !important;
+        /* Un poco más a la orilla */
+        z-index: 99999 !important;
+        /* ¡Encima de todo! */
+        padding: 10px 15px;
+        /* Un poco más compacto */
+        font-size: 0.85rem;
+    }
+}
