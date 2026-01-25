@@ -1,12 +1,16 @@
-/* style.css - VERSIÓN FINAL (LOGIN CORREGIDO + APP) */
+/* style.css - VERSIÓN FINAL (BRAINLY STYLE) */
 
-/* --- 1. CONFIGURACIÓN GENERAL --- */
+/* --- 1. GENERAL --- */
 body {
     margin: 0;
     padding: 0;
     font-family: 'Poppins', sans-serif;
     background-color: #f0f2f5;
     color: #333;
+}
+
+* {
+    box-sizing: border-box;
 }
 
 h1,
@@ -18,24 +22,19 @@ h3 {
 }
 
 p {
-    color: #666;
+    color: #555;
     line-height: 1.6;
     margin: 0 0 10px 0;
 }
 
-a {
-    text-decoration: none;
-    transition: 0.2s;
-}
-
 button {
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: 0.2s;
     font-family: inherit;
     border: none;
+    outline: none;
 }
 
-/* Inputs Generales */
 input,
 select,
 textarea {
@@ -45,7 +44,7 @@ textarea {
     border-radius: 8px;
     background: #f9f9f9;
     font-family: inherit;
-    box-sizing: border-box;
+    font-size: 1rem;
     outline: none;
 }
 
@@ -56,13 +55,10 @@ textarea:focus {
     background: white;
 }
 
-
-/* =========================================
-   SECCIÓN 1: PANTALLA DE LOGIN
-   ========================================= */
+/* --- 2. LOGIN --- */
 .split-screen {
     display: flex;
-    height: 100vh;
+    min-height: 100vh;
     width: 100%;
     background-color: white;
 }
@@ -86,19 +82,6 @@ textarea:focus {
 .left-panel h1 {
     font-size: 3rem;
     color: white;
-    margin-bottom: 15px;
-}
-
-.left-panel p {
-    color: rgba(255, 255, 255, 0.9);
-    font-size: 1.2rem;
-}
-
-.social-icons {
-    font-size: 2rem;
-    margin-top: 20px;
-    display: flex;
-    gap: 15px;
 }
 
 .right-panel {
@@ -113,60 +96,38 @@ textarea:focus {
 .login-container {
     width: 100%;
     max-width: 400px;
-    animation: fadeIn 0.5s ease;
 }
 
 .input-group {
-    margin-bottom: 15px;
+    margin-bottom: 20px;
 }
 
 .input-group label {
     display: block;
-    margin-bottom: 5px;
+    margin-bottom: 8px;
     font-weight: 600;
-    font-size: 0.9rem;
-    color: #555;
+    font-size: 0.95rem;
+    color: #444;
 }
 
-/* ESTILO CORREGIDO PARA EL BOTÓN "ENTRAR AHORA" */
 #btnLogin,
 #btnRegister,
 #btnEnviarRecovery {
-    background-color: #007bff;
+    background-color: #007bff !important;
     color: white;
     width: 100%;
-    padding: 12px;
+    padding: 14px;
     border-radius: 8px;
     font-weight: bold;
-    font-size: 1rem;
-    margin-top: 15px;
-    box-shadow: 0 4px 6px rgba(0, 123, 255, 0.2);
-}
-
-#btnLogin:hover,
-#btnRegister:hover,
-#btnEnviarRecovery:hover {
-    background-color: #0056b3;
-    transform: translateY(-2px);
+    margin-top: 10px;
+    display: block;
 }
 
 .divider {
     width: 100%;
     text-align: center;
-    margin: 20px 0;
+    margin: 25px 0;
     position: relative;
-    color: #aaa;
-}
-
-.divider::before {
-    content: "";
-    position: absolute;
-    top: 50%;
-    left: 0;
-    width: 100%;
-    height: 1px;
-    background: #e0e0e0;
-    z-index: 1;
 }
 
 .divider span {
@@ -175,6 +136,7 @@ textarea:focus {
     position: relative;
     z-index: 2;
     font-size: 0.9rem;
+    color: #888;
 }
 
 .secondary {
@@ -187,16 +149,7 @@ textarea:focus {
     font-weight: 600;
 }
 
-.secondary:hover {
-    border-color: #ccc;
-}
-
-
-/* =========================================
-   SECCIÓN 2: APP PRINCIPAL (TIENDA Y FORO)
-   ========================================= */
-
-/* Barra de Navegación */
+/* --- 3. APP PRINCIPAL --- */
 nav {
     background-color: white;
     padding: 15px 5%;
@@ -224,9 +177,69 @@ nav .logo {
     align-items: center;
 }
 
-/* Botón Vender (Verde) */
+/* Perfil */
+.user-profile-nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-right: 15px;
+    padding-right: 15px;
+    border-right: 1px solid #eee;
+}
+
+.avatar-circle {
+    width: 35px;
+    height: 35px;
+    background-color: #6f42c1;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.user-info {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+}
+
+.u-name {
+    font-size: 0.9rem;
+    font-weight: 600;
+    max-width: 120px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.rank-badge {
+    font-size: 0.7rem;
+    font-weight: bold;
+    border-radius: 4px;
+    padding: 1px 5px;
+    width: fit-content;
+}
+
+.rank-free {
+    background: #e0e0e0;
+    color: #555;
+}
+
+.rank-premium {
+    background: linear-gradient(45deg, #6a11cb, #2575fc);
+    color: white;
+}
+
+.rank-admin {
+    background: linear-gradient(45deg, #FFD700, #ff8c00);
+    color: black;
+}
+
 .btn-sell-nav {
-    background-color: #28a745;
+    background: #28a745;
     color: white;
     padding: 8px 16px;
     border-radius: 20px;
@@ -234,12 +247,6 @@ nav .logo {
     display: flex;
     align-items: center;
     gap: 8px;
-    box-shadow: 0 4px 10px rgba(40, 167, 69, 0.2);
-}
-
-.btn-sell-nav:hover {
-    background-color: #218838;
-    transform: translateY(-1px);
 }
 
 .btn-logout {
@@ -248,20 +255,12 @@ nav .logo {
     color: #dc3545;
     padding: 6px 12px;
     border-radius: 8px;
-    font-weight: 600;
 }
 
-.btn-logout:hover {
-    background: #dc3545;
-    color: white;
-}
-
-/* Pestañas (Switch) */
 .app-tabs {
     display: flex;
     justify-content: center;
     background: white;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.02);
     margin-bottom: 20px;
 }
 
@@ -271,12 +270,6 @@ nav .logo {
     font-size: 1rem;
     color: #666;
     border-bottom: 3px solid transparent;
-    border-radius: 0;
-}
-
-.tab-btn:hover {
-    color: #007bff;
-    background: #f8f9fa;
 }
 
 .tab-btn.active {
@@ -291,7 +284,6 @@ nav .logo {
     padding: 0 20px 40px 20px;
 }
 
-/* Banner Hero */
 .hero-store {
     background: linear-gradient(135deg, #232f3e 0%, #37475a 100%);
     color: white;
@@ -299,17 +291,6 @@ nav .logo {
     border-radius: 12px;
     margin-bottom: 30px;
     text-align: center;
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
-}
-
-.hero-store h2 {
-    color: #febd69;
-    font-size: 2rem;
-}
-
-/* Buscador */
-.feed-header {
-    margin-bottom: 20px;
 }
 
 .search-bar-container {
@@ -342,17 +323,15 @@ nav .logo {
     border: 1px solid #e0e0e0;
     padding: 6px 15px;
     border-radius: 20px;
-    font-size: 0.9rem;
     color: #555;
 }
 
 .filter-btn.active {
-    background-color: #007bff;
+    background: #007bff;
     color: white;
     border-color: #007bff;
 }
 
-/* Grid de Productos */
 .posts-grid {
     display: flex;
     flex-direction: column;
@@ -365,7 +344,6 @@ nav .logo {
     align-items: start;
 }
 
-/* Tarjetas */
 .card {
     background: white;
     padding: 20px;
@@ -395,7 +373,7 @@ nav .logo {
     border: 1px solid #eee;
 }
 
-/* Badges y Etiquetas */
+/* Badges */
 .badge {
     display: inline-block;
     padding: 4px 10px;
@@ -432,6 +410,21 @@ nav .logo {
     color: #283593;
 }
 
+.badge.Tutorias {
+    background: #e1bee7;
+    color: #7b1fa2;
+}
+
+.badge.Comida {
+    background: #ffccbc;
+    color: #bf360c;
+}
+
+.badge.Servicios {
+    background: #b2dfdb;
+    color: #00695c;
+}
+
 .badge-price {
     background: #28a745;
     color: white;
@@ -449,71 +442,60 @@ nav .logo {
     font-size: 0.75rem;
 }
 
-.verified-badge {
-    background: #e8f5e9;
-    color: #2e7d32;
-    padding: 2px 6px;
-    border-radius: 4px;
-    font-size: 0.75rem;
-    font-weight: bold;
-    border: 1px solid #c8e6c9;
-    margin-left: 5px;
-}
-
-.user-medal {
-    font-size: 1.2rem;
-    margin-left: 5px;
-    cursor: help;
-}
-
 /* Botones Acción */
-.btn-like {
-    background: transparent;
-    border: 1px solid #ef5350;
-    color: #ef5350;
-    padding: 4px 10px;
-    border-radius: 20px;
-    display: flex;
-    gap: 5px;
-    align-items: center;
-    font-size: 0.9rem;
-}
-
-.btn-like:hover {
-    background: #ffebee;
-}
-
-.btn-star {
-    background: transparent;
-    border: 1px solid #ffca28;
-    color: #ffca28;
-    padding: 4px 10px;
-    border-radius: 20px;
-    display: flex;
-    gap: 5px;
-    align-items: center;
-    font-size: 0.9rem;
-    font-weight: 600;
-}
-
-.btn-star:hover {
-    background: #fff8e1;
-}
-
-.card-actions a {
+.btn-whatsapp {
     display: block;
     text-align: center;
     padding: 10px;
     border-radius: 6px;
     text-decoration: none;
     font-weight: 600;
-    margin-top: auto;
-    font-size: 0.9rem;
-    transition: opacity 0.2s;
+    background: #f0c14b;
+    color: #111;
+    border: 1px solid #a88734;
 }
 
-.card-actions a:hover {
-    opacity: 0.9;
+.btn-download {
+    display: block;
+    text-align: center;
+    padding: 10px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    background: #007bff;
+    color: white;
+}
+
+/* Botón PERDIDOS (ARREGLADO) */
+.btn-claim {
+    display: block;
+    text-align: center;
+    padding: 10px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    background: #d32f2f;
+    color: white;
+    animation: palpito 2s infinite;
+    border: 1px solid #b71c1c;
+}
+
+/* Botón RESPONDER (Brainly) */
+.btn-reply {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 10px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 600;
+    background: #111;
+    color: white;
+    margin-top: 10px;
+}
+
+.btn-reply:hover {
+    background: #333;
 }
 
 .btn-delete {
@@ -523,14 +505,53 @@ nav .logo {
     padding: 5px;
 }
 
-.btn-delete:hover {
-    color: #a71d2a;
+/* --- REPUTACIÓN (TIENDA vs FORO) --- */
+.reputation-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f8f9fa;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #eee;
+    margin-top: auto;
 }
 
+.rep-user {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #2c3e50;
+    display: block;
+}
 
-/* =========================================
-   SECCIÓN 3: VENTANA MODAL Y ADMIN
-   ========================================= */
+.rep-badge {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.75rem;
+    margin-top: 2px;
+    font-weight: 700;
+}
+
+.btn-vote {
+    background: white;
+    border: 1px solid #ddd;
+    color: #007bff;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.2s;
+}
+
+.btn-vote:hover {
+    background: #007bff;
+    color: white;
+}
+
+/* --- 4. VISTA DE DETALLE (BRAINLY STYLE) --- */
 .modal-overlay {
     display: none;
     position: fixed;
@@ -538,7 +559,7 @@ nav .logo {
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, 0.6);
+    background: rgba(0, 0, 0, 0.5);
     backdrop-filter: blur(4px);
     z-index: 9999;
     align-items: center;
@@ -549,6 +570,127 @@ nav .logo {
     display: flex;
 }
 
+/* Modal Grande para Leer */
+.modal-content-large {
+    background: white;
+    width: 95%;
+    max-width: 800px;
+    height: 90vh;
+    border-radius: 12px;
+    overflow-y: auto;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.modal-header {
+    padding: 20px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    background: white;
+    z-index: 10;
+}
+
+.modal-body {
+    padding: 30px;
+    flex: 1;
+    overflow-y: auto;
+}
+
+.close-modal-lg {
+    font-size: 2rem;
+    color: #aaa;
+    cursor: pointer;
+    line-height: 0.8;
+}
+
+/* Estilo Pregunta Grande */
+.detail-question h2 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    color: #111;
+}
+
+.detail-meta {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    font-size: 0.85rem;
+    color: #777;
+}
+
+.detail-desc {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #333;
+    margin-bottom: 30px;
+}
+
+/* Estilo Respuestas */
+.answers-section {
+    margin-top: 40px;
+    border-top: 1px solid #eee;
+    padding-top: 20px;
+}
+
+.answer-card {
+    background: #f1f8ff;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #d1e3f6;
+}
+
+.answer-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 0.85rem;
+    color: #555;
+    font-weight: bold;
+}
+
+.answer-body {
+    font-size: 1rem;
+    color: #222;
+}
+
+/* Input Respuesta Fijo Abajo */
+.answer-input-area {
+    padding: 15px;
+    background: white;
+    border-top: 1px solid #ddd;
+    display: flex;
+    gap: 10px;
+    position: sticky;
+    bottom: 0;
+}
+
+.answer-input-area input {
+    flex: 1;
+    border-radius: 25px;
+    padding: 12px 20px;
+    border: 1px solid #ccc;
+}
+
+.btn-send-answer {
+    background: #111;
+    color: white;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+}
+
+/* Modal Pequeño (Publicar) */
 .modal-content {
     background: white;
     padding: 30px;
@@ -558,38 +700,16 @@ nav .logo {
     max-height: 90vh;
     overflow-y: auto;
     position: relative;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-    animation: slideUp 0.3s ease;
 }
 
-.close-modal {
-    position: absolute;
-    top: 15px;
-    right: 20px;
-    font-size: 2rem;
-    color: #aaa;
-    cursor: pointer;
-    line-height: 0.8;
-}
-
-.close-modal:hover {
-    color: #333;
-}
-
-/* Botón Publicar (Dentro del modal) */
 .btn-primary {
-    background-color: #007bff;
+    background: #007bff;
     color: white;
     width: 100%;
     padding: 12px;
     border-radius: 8px;
     font-weight: bold;
-    font-size: 1rem;
     margin-top: 15px;
-}
-
-.btn-primary:hover {
-    background-color: #0056b3;
 }
 
 .file-input-wrapper {
@@ -601,7 +721,6 @@ nav .logo {
     background: #fafafa;
 }
 
-/* Botón Admin Flotante */
 .btn-admin-float {
     position: fixed;
     bottom: 20px;
@@ -611,22 +730,10 @@ nav .logo {
     padding: 12px 20px;
     border-radius: 50px;
     font-weight: bold;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-    border: 2px solid #f1c40f;
     z-index: 1000;
 }
 
-.btn-admin-float:hover {
-    transform: scale(1.1);
-}
-
-
-/* =========================================
-   SECCIÓN 4: RESPONSIVE (MÓVIL)
-   ========================================= */
 @media (max-width: 768px) {
-
-    /* Login en Columna */
     .split-screen {
         flex-direction: column;
         height: auto;
@@ -635,12 +742,6 @@ nav .logo {
 
     .left-panel {
         flex: 0 0 200px;
-        padding: 20px;
-        align-items: flex-end;
-    }
-
-    .left-panel h1 {
-        font-size: 1.8rem;
     }
 
     .left-panel p,
@@ -649,61 +750,17 @@ nav .logo {
     }
 
     .right-panel {
-        padding: 30px 20px;
-        background: #f8f9fa;
-        border-top-left-radius: 20px;
-        border-top-right-radius: 20px;
         margin-top: -20px;
-    }
-
-    /* App */
-    nav {
-        padding: 15px;
-    }
-
-    .nav-actions .btn-sell-nav span {
-        display: none;
+        border-radius: 20px 20px 0 0;
     }
 
     .posts-grid.store-layout {
         grid-template-columns: 1fr;
     }
 
-    .modal-content {
-        width: 95%;
-        padding: 20px;
-    }
-
-    /* CORRECCIÓN BOTÓN ADMIN EN MÓVIL */
     .btn-admin-float {
         bottom: 80px !important;
         right: 15px !important;
-        z-index: 99999 !important;
-        padding: 10px 15px;
-        font-size: 0.85rem;
-    }
-}
-
-/* Animaciones */
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-    }
-
-    to {
-        opacity: 1;
-    }
-}
-
-@keyframes slideUp {
-    from {
-        transform: translateY(50px);
-        opacity: 0;
-    }
-
-    to {
-        transform: translateY(0);
-        opacity: 1;
     }
 }
 
@@ -721,114 +778,43 @@ nav .logo {
     }
 }
 
-/* --- PERFIL DE USUARIO EN NAV --- */
-
-.user-profile-nav {
-    display: flex;
+/* Botón Gracias en Respuestas */
+.btn-thanks {
+    background: #ffebee;
+    color: #c62828;
+    border: 1px solid #ffcdd2;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    display: inline-flex;
     align-items: center;
-    gap: 10px;
-    margin-right: 15px;
-    /* Separación con los botones */
-    padding-right: 15px;
-    border-right: 1px solid #eee;
-    /* Línea divisoria sutil */
+    gap: 5px;
+    cursor: pointer;
+    transition: 0.2s;
 }
 
-/* Círculo con la inicial (Como la "R" de tu foto) */
-.avatar-circle {
-    width: 35px;
-    height: 35px;
-    background-color: #6f42c1;
-    /* Morado por defecto */
-    color: white;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.btn-thanks:hover {
+    background: #ffcdd2;
+    transform: scale(1.05);
+}
+
+.btn-thanks span {
     font-weight: bold;
-    font-size: 1.1rem;
-    text-transform: uppercase;
 }
 
-.user-info {
-    display: flex;
-    flex-direction: column;
-    line-height: 1.1;
-}
-
-.u-name {
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: #333;
-    max-width: 120px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    /* Puntos suspensivos si es largo */
-}
-
-/* Etiquetas de Rango */
-.rank-badge {
-    font-size: 0.7rem;
+/* Botón Eliminar Respuesta */
+.delete-answer {
+    position: absolute;
+    top: 5px;
+    right: 10px;
+    color: #dc3545;
     font-weight: bold;
+    cursor: pointer;
+    font-size: 1.2rem;
+    padding: 2px 5px;
     border-radius: 4px;
-    padding: 1px 5px;
-    width: fit-content;
 }
 
-/* Colores según rango */
-.rank-free {
-    background-color: #e0e0e0;
-    color: #555;
+.delete-answer:hover {
+    background-color: #ffebee;
 }
-
-.rank-premium {
-    background: linear-gradient(45deg, #6a11cb, #2575fc);
-    color: white;
-}
-
-.rank-admin {
-    background: linear-gradient(45deg, #FFD700, #ff8c00);
-    color: black;
-    border: 1px solid #e1b700;
-}
-
-/* Ajuste Responsive: En celular ocultamos el nombre para ahorrar espacio */
-@media (max-width: 768px) {
-    .user-info {
-        display: none;
-    }
-
-    /* Solo muestra el círculo en celular */
-    .user-profile-nav {
-        border: none;
-        margin-right: 5px;
-        padding-right: 0;
-    }
-
-    .btn-text {
-        display: none;
-    }
-
-    /* Oculta texto "Vender" */
-}
-
-/* Nuevas Categorías */
-.badge.Tutorias {
-    background: #e1bee7;
-    color: #7b1fa2;
-}
-
-/* Morado */
-.badge.Comida {
-    background: #ffccbc;
-    color: #bf360c;
-}
-
-/* Naranja comida */
-.badge.Servicios {
-    background: #b2dfdb;
-    color: #00695c;
-}
-
-/* Verde azulado */
