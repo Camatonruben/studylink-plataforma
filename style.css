@@ -812,3 +812,23 @@ nav .logo {
 
     /* Oculta texto "Vender" */
 }
+
+/* Nuevas Categorías */
+.badge.Tutorias {
+    background: #e1bee7;
+    color: #7b1fa2;
+}
+
+/* Morado */
+.badge.Comida {
+    background: #ffccbc;
+    color: #bf360c;
+}
+
+/* Naranja comida */
+.badge.Servicios {
+    background: #b2dfdb;
+    color: #00695c;
+}
+
+/* Verde azulado */

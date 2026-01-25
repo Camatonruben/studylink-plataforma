@@ -1,5 +1,20 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-import { getFirestore, collection, addDoc, getDocs, orderBy, query, deleteDoc, doc, updateDoc, increment, setDoc, getDoc, where } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+import {
+    getFirestore,
+    collection,
+    addDoc,
+    getDocs,
+    orderBy,
+    query,
+    deleteDoc,
+    doc,
+    updateDoc,
+    increment,
+    setDoc,
+    getDoc,
+    where,
+    onSnapshot
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 
 // --- CONFIGURACIÓN FIREBASE ---
@@ -19,95 +34,120 @@ const auth = getAuth(app);
 const CLOUDINARY_URL = "https://api.cloudinary.com/v1_1/dezopal4d/auto/upload";
 const CLOUDINARY_PRESET = "proyecto_ug";
 
+// Imagen por defecto si el usuario no sube nada
+const IMAGEN_DEFECTO = "https://via.placeholder.com/300x200?text=Sin+Imagen";
+
 // --- DATOS GLOBALES ---
-const CAT_TIENDA = ['Tecnologia', 'Papeleria', 'Otros'];
+const CAT_TIENDA = [
+    'Tecnologia',
+    'Papeleria',
+    'Tutorias',
+    'Comida',
+    'Servicios',
+    'Otros'
+];
 const CAT_FORO = ['Perdidos', 'Programacion', 'Calculo', 'Redes', 'General', 'Libros'];
 
 let modoActual = 'tienda';
 let todosLosPosts = [];
-let datosUsuario = null; // Guardará si es admin, premium o free
+let datosUsuario = null;
 
-// --- 1. DETECTAR USUARIO ---
-onAuthStateChanged(auth, async (user) => {
+// --- 1. DETECTAR USUARIO E INICIAR ---
+onAuthStateChanged(auth, (user) => {
     if (!user) {
         window.location.href = "index.html";
     } else {
-        await cargarDatosUsuario(user.email);
+        cargarDatosUsuario(user.email);
         inicializarModo('tienda');
     }
 });
 
-// --- VERSIÓN EN TIEMPO REAL (MAGIC UPDATE) ---
+// --- 2. GESTIÓN DE RANGOS Y PERFIL (TIEMPO REAL) ---
 function cargarDatosUsuario(email) {
     const docRef = doc(db, "usuarios", email);
 
-    // onSnapshot se queda "escuchando" cambios.
-    // Si cambias algo en la base de datos, esto se ejecuta solito al instante.
     onSnapshot(docRef, async (docSnap) => {
-        if (docSnap.exists()) {
-            datosUsuario = docSnap.data();
-        } else {
-            // Si no existe, lo creamos (solo la primera vez)
-            datosUsuario = { rol: 'free', fechaRegistro: new Date() };
-            await setDoc(docRef, datosUsuario);
-        }
-
-        // --- AQUÍ ACTUALIZAMOS LA INTERFAZ AL INSTANTE ---
-        const navProfile = document.getElementById('userProfileDisplay');
-        const navAvatar = document.getElementById('userAvatar');
-        const navName = document.getElementById('userName');
-        const navRank = document.getElementById('userRankBadge');
-
-        if (navProfile) { // Solo si el HTML ya cargó
-            navProfile.style.display = 'flex';
-            const nombreCorto = email.split('@')[0];
-            navName.innerText = nombreCorto;
-            navAvatar.innerText = nombreCorto.charAt(0).toUpperCase();
-
-            // Colores de avatar según rol
-            if (datosUsuario.rol === 'admin') navAvatar.style.backgroundColor = '#ff9800';
-            else if (datosUsuario.rol === 'premium') navAvatar.style.backgroundColor = '#6200ea';
-            else navAvatar.style.backgroundColor = '#6f42c1'; // Color default
-
-            // Badge y Texto
-            if (datosUsuario.rol === 'admin') {
-                navRank.innerText = "👑 ADMIN";
-                navRank.className = "rank-badge rank-admin";
-                mostrarPanelAdmin(); // Si se vuelve admin de repente, mostrar panel
-            } else if (datosUsuario.rol === 'premium') {
-                navRank.innerText = "🌟 PREMIUM";
-                navRank.className = "rank-badge rank-premium";
+        try {
+            if (docSnap.exists()) {
+                datosUsuario = docSnap.data();
             } else {
-                navRank.innerText = "GRATIS";
-                navRank.className = "rank-badge rank-free";
+                datosUsuario = { rol: 'free', fechaRegistro: new Date() };
+                await setDoc(docRef, datosUsuario);
             }
+
+            const navProfile = document.getElementById('userProfileDisplay');
+            const navAvatar = document.getElementById('userAvatar');
+            const navName = document.getElementById('userName');
+            const navRank = document.getElementById('userRankBadge');
+
+            if (navProfile && navAvatar && navName && navRank) {
+                navProfile.style.display = 'flex';
+
+                const nombreCorto = email.split('@')[0];
+                navName.innerText = nombreCorto;
+                navAvatar.innerText = nombreCorto.charAt(0).toUpperCase();
+
+                // Colores de avatar
+                if (datosUsuario.rol === 'admin') navAvatar.style.backgroundColor = '#ff9800';
+                else if (datosUsuario.rol === 'premium') navAvatar.style.backgroundColor = '#6200ea';
+                else navAvatar.style.backgroundColor = '#6f42c1';
+
+                // Etiqueta de Rango
+                if (datosUsuario.rol === 'admin') {
+                    navRank.innerText = "👑 ADMIN";
+                    navRank.className = "rank-badge rank-admin";
+                    mostrarPanelAdmin();
+                } else if (datosUsuario.rol === 'premium') {
+                    navRank.innerText = "🌟 PREMIUM";
+                    navRank.className = "rank-badge rank-premium";
+                    ocultarPanelAdmin();
+                } else {
+                    navRank.innerText = "GRATIS";
+                    navRank.className = "rank-badge rank-free";
+                    ocultarPanelAdmin();
+                }
+            }
+        } catch (error) {
+            console.error("Error al cargar perfil:", error);
         }
     });
 }
 
 function mostrarPanelAdmin() {
+    if (document.querySelector('.btn-admin-float')) return;
+
     const adminBtn = document.createElement('button');
     adminBtn.innerText = "👑 Panel Admin";
     adminBtn.className = "btn-admin-float";
-    adminBtn.onclick = () => document.getElementById('modalAdmin').style.display = 'flex';
+    adminBtn.onclick = () => {
+        const modal = document.getElementById('modalAdmin');
+        if (modal) modal.style.display = 'flex';
+    };
     document.body.appendChild(adminBtn);
 
-    const modalHtml = `
-    <div id="modalAdmin" class="modal-overlay">
-        <div class="modal-content" style="text-align:center;">
-            <span class="close-modal" onclick="document.getElementById('modalAdmin').style.display='none'">&times;</span>
-            <h2>👑 Gestión de Rangos</h2>
-            <p>Asigna privilegios a usuarios.</p>
-            <input type="email" id="adminUserEmail" placeholder="Correo del usuario..." style="width:100%; padding:10px; margin-top:15px;">
-            <select id="adminUserRole" style="width:100%; padding:10px; margin-top:10px;">
-                <option value="free">Usuario Gratis (3 posts)</option>
-                <option value="premium">🌟 Premium (Ilimitado)</option>
-                <option value="admin">👑 Administrador</option>
-            </select>
-            <button onclick="guardarRol()" class="btn-primary" style="margin-top:20px;">Guardar Cambios</button>
-        </div>
-    </div>`;
-    document.body.insertAdjacentHTML('beforeend', modalHtml);
+    if (!document.getElementById('modalAdmin')) {
+        const modalHtml = `
+        <div id="modalAdmin" class="modal-overlay">
+            <div class="modal-content" style="text-align:center;">
+                <span class="close-modal" onclick="document.getElementById('modalAdmin').style.display='none'">&times;</span>
+                <h2>👑 Gestión de Rangos</h2>
+                <p>Asigna privilegios a usuarios.</p>
+                <input type="email" id="adminUserEmail" placeholder="Correo del usuario..." style="width:100%; padding:10px; margin-top:15px;">
+                <select id="adminUserRole" style="width:100%; padding:10px; margin-top:10px;">
+                    <option value="free">Usuario Gratis (3 posts)</option>
+                    <option value="premium">🌟 Premium (Ilimitado)</option>
+                    <option value="admin">👑 Administrador</option>
+                </select>
+                <button onclick="guardarRol()" class="btn-primary" style="margin-top:20px;">Guardar Cambios</button>
+            </div>
+        </div>`;
+        document.body.insertAdjacentHTML('beforeend', modalHtml);
+    }
+}
+
+function ocultarPanelAdmin() {
+    const btn = document.querySelector('.btn-admin-float');
+    if (btn) btn.remove();
 }
 
 window.guardarRol = async function () {
@@ -123,15 +163,16 @@ window.guardarRol = async function () {
 }
 
 
-// --- 3. LÓGICA DEL MODAL (VENTANA EMERGENTE) ---
+// --- 3. LÓGICA DEL MODAL ---
 window.abrirModal = function () {
-    document.getElementById('modalOverlay').classList.add('active');
+    const modal = document.getElementById('modalOverlay');
+    if (modal) modal.classList.add('active');
 }
 window.cerrarModal = function () {
-    document.getElementById('modalOverlay').classList.remove('active');
+    const modal = document.getElementById('modalOverlay');
+    if (modal) modal.classList.remove('active');
 }
 
-// Eventos del modal
 const btnAbrir = document.getElementById('btnAbrirModal');
 if (btnAbrir) btnAbrir.addEventListener('click', window.abrirModal);
 
@@ -143,11 +184,13 @@ if (modalOverlay) {
 }
 
 
-// --- 4. CAMBIO DE MODO (TIENDA / FORO) ---
+// --- 4. CAMBIO DE MODO ---
 window.cambiarModo = function (modo) {
     modoActual = modo;
-    document.getElementById('tabTienda').className = modo === 'tienda' ? 'tab-btn active' : 'tab-btn';
-    document.getElementById('tabForo').className = modo === 'foro' ? 'tab-btn active' : 'tab-btn';
+    const tabTienda = document.getElementById('tabTienda');
+    const tabForo = document.getElementById('tabForo');
+    if (tabTienda) tabTienda.className = modo === 'tienda' ? 'tab-btn active' : 'tab-btn';
+    if (tabForo) tabForo.className = modo === 'foro' ? 'tab-btn active' : 'tab-btn';
 
     const camposVenta = document.getElementById('camposVenta');
     const banner = document.getElementById('heroStore');
@@ -157,26 +200,28 @@ window.cambiarModo = function (modo) {
     const filtrosDiv = document.getElementById('contenedorFiltros');
     const postsContainer = document.getElementById('postsContainer');
 
+    if (!postsContainer) return;
+
     if (modo === 'tienda') {
-        camposVenta.style.display = 'grid';
+        if (camposVenta) camposVenta.style.display = 'grid';
         if (banner) banner.style.display = 'block';
-        tituloForm.innerText = "🚀 Publicar Producto";
-        tituloMuro.innerText = "📦 Mercado Estudiantil";
+        if (tituloForm) tituloForm.innerText = "🚀 Publicar Producto";
+        if (tituloMuro) tituloMuro.innerText = "📦 Mercado Estudiantil";
 
-        postsContainer.classList.add('store-layout'); // Activa Grid Amazon
+        postsContainer.classList.add('store-layout');
 
-        selectCat.innerHTML = `<option value="" disabled selected>Categoría</option>` + CAT_TIENDA.map(c => `<option value="${c}">${c}</option>`).join('');
-        filtrosDiv.innerHTML = `<button class="filter-btn active" onclick="filtrar('Todos')">Todo</button>` + CAT_TIENDA.map(c => `<button class="filter-btn" onclick="filtrar('${c}')">${c}</button>`).join('');
+        if (selectCat) selectCat.innerHTML = `<option value="" disabled selected>Categoría</option>` + CAT_TIENDA.map(c => `<option value="${c}">${c}</option>`).join('');
+        if (filtrosDiv) filtrosDiv.innerHTML = `<button class="filter-btn active" onclick="filtrar('Todos')">Todo</button>` + CAT_TIENDA.map(c => `<button class="filter-btn" onclick="filtrar('${c}')">${c}</button>`).join('');
     } else {
-        camposVenta.style.display = 'none';
+        if (camposVenta) camposVenta.style.display = 'none';
         if (banner) banner.style.display = 'none';
-        tituloForm.innerText = "❓ Publicar Duda";
-        tituloMuro.innerText = "💬 Foro Académico";
+        if (tituloForm) tituloForm.innerText = "❓ Publicar Duda";
+        if (tituloMuro) tituloMuro.innerText = "💬 Foro Académico";
 
-        postsContainer.classList.remove('store-layout'); // Vuelve a lista normal
+        postsContainer.classList.remove('store-layout');
 
-        selectCat.innerHTML = `<option value="" disabled selected>Tema</option>` + CAT_FORO.map(c => `<option value="${c}">${c === 'Perdidos' ? '🚨 OBJETOS PERDIDOS' : c}</option>`).join('');
-        filtrosDiv.innerHTML = `<button class="filter-btn active" onclick="filtrar('Todos')">Todo</button>` + CAT_FORO.map(c => `<button class="filter-btn" onclick="filtrar('${c}')">${c === 'Perdidos' ? '🚨 Perdidos' : c}</button>`).join('');
+        if (selectCat) selectCat.innerHTML = `<option value="" disabled selected>Tema</option>` + CAT_FORO.map(c => `<option value="${c}">${c === 'Perdidos' ? '🚨 OBJETOS PERDIDOS' : c}</option>`).join('');
+        if (filtrosDiv) filtrosDiv.innerHTML = `<button class="filter-btn active" onclick="filtrar('Todos')">Todo</button>` + CAT_FORO.map(c => `<button class="filter-btn" onclick="filtrar('${c}')">${c === 'Perdidos' ? '🚨 Perdidos' : c}</button>`).join('');
     }
     cargarAportes('Todos');
 }
@@ -185,54 +230,74 @@ function inicializarModo(modo) { window.cambiarModo(modo); }
 
 // --- 5. BUSCADOR ---
 window.buscarPosts = function () {
-    const texto = document.getElementById('searchInput').value.toLowerCase();
-    const filtroCategoria = document.querySelector('.filter-btn.active').innerText;
+    const input = document.getElementById('searchInput');
+    if (!input) return;
+    const texto = input.value.toLowerCase();
+
+    const filtroBtn = document.querySelector('.filter-btn.active');
+    const filtroCategoria = filtroBtn ? filtroBtn.innerText : 'Todo';
     const catReal = filtroCategoria === 'Todo' ? 'Todos' : filtroCategoria;
+
     renderizarPosts(todosLosPosts, catReal, texto);
 }
 
 
-// --- 6. SUBIR PRODUCTO (CON LÍMITE FREEMIUM) ---
+// --- 6. SUBIR PRODUCTO (IMAGEN OPCIONAL) ---
 const uploadForm = document.getElementById('uploadForm');
 if (uploadForm) {
     uploadForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         const btn = uploadForm.querySelector('button[type="submit"]');
 
-        // VERIFICAR LÍMITE DE USUARIO GRATIS
+        const rolActual = datosUsuario ? datosUsuario.rol : 'free';
         const q = query(collection(db, "aportes"), where("usuario", "==", auth.currentUser.email));
         const snapshot = await getDocs(q);
 
-        if (datosUsuario.rol === 'free' && snapshot.size >= 3) {
+        if (rolActual === 'free' && snapshot.size >= 3) {
             alert("⚠️ Límite Alcanzado (Usuario Gratis)\n\nSolo puedes tener 3 publicaciones activas.\nElimina una antigua o pide ser Premium.");
             return;
         }
 
+        // --- CAMBIO AQUÍ: IMAGEN OPCIONAL ---
         const fileInput = document.getElementById('fileInput');
-        if (!fileInput.files[0]) { alert("Falta archivo"); return; }
+        let finalUrl = IMAGEN_DEFECTO; // Asignamos imagen gris por defecto
+        let tipoArchivo = 'imagen';
 
         btn.disabled = true;
-        btn.innerText = "Subiendo...";
-
-        const formData = new FormData();
-        formData.append('file', fileInput.files[0]);
-        formData.append('upload_preset', CLOUDINARY_PRESET);
+        btn.innerText = "Publicando...";
 
         try {
-            const res = await fetch(CLOUDINARY_URL, { method: 'POST', body: formData });
-            const data = await res.json();
+            // SOLO si el usuario seleccionó archivo, lo subimos a Cloudinary
+            if (fileInput.files[0]) {
+                btn.innerText = "Subiendo imagen...";
+                const formData = new FormData();
+                formData.append('file', fileInput.files[0]);
+                formData.append('upload_preset', CLOUDINARY_PRESET);
 
-            const precioVal = document.getElementById('precioApunte').value;
-            const telVal = document.getElementById('telefonoContacto').value;
+                const res = await fetch(CLOUDINARY_URL, { method: 'POST', body: formData });
+                const data = await res.json();
+
+                finalUrl = data.secure_url; // Usamos la URL real
+                tipoArchivo = fileInput.files[0].type.startsWith('image/') ? 'imagen' : 'documento';
+            }
+
+            const precioInput = document.getElementById('precioApunte');
+            const telInput = document.getElementById('telefonoContacto');
+            const tituloInput = document.getElementById('tituloApunte');
+            const catInput = document.getElementById('categoriaApunte');
+            const descInput = document.getElementById('descripcionApunte');
+
+            const precioVal = precioInput ? precioInput.value : 0;
+            const telVal = telInput ? telInput.value : '';
 
             await addDoc(collection(db, "aportes"), {
-                titulo: document.getElementById('tituloApunte').value,
-                categoria: document.getElementById('categoriaApunte').value,
-                descripcion: document.getElementById('descripcionApunte').value,
+                titulo: tituloInput.value,
+                categoria: catInput.value,
+                descripcion: descInput.value,
                 precio: precioVal ? parseFloat(precioVal) : 0,
                 telefono: telVal || '',
-                archivo: data.secure_url,
-                tipo: fileInput.files[0].type.startsWith('image/') ? 'imagen' : 'documento',
+                archivo: finalUrl, // Aquí va la URL real o la de defecto
+                tipo: tipoArchivo,
                 fecha: new Date(),
                 usuario: auth.currentUser.email,
                 modo: modoActual,
@@ -254,7 +319,7 @@ if (uploadForm) {
 }
 
 
-// --- 7. DAR LIKE / ESTRELLA ---
+// --- 7. DAR LIKE ---
 window.darLike = async function (idDoc, tipo) {
     const yaVoto = localStorage.getItem(`voto_${idDoc}`);
     if (yaVoto) return alert(tipo === 'star' ? "Ya calificaste ⭐" : "Ya diste like ❤️");
@@ -263,8 +328,8 @@ window.darLike = async function (idDoc, tipo) {
         await updateDoc(doc(db, "aportes", idDoc), { likes: increment(1) });
         localStorage.setItem(`voto_${idDoc}`, "true");
 
-        // Recarga inteligente
-        const filtroActivo = document.querySelector('.filter-btn.active')?.innerText || 'Todo';
+        const filtroBtn = document.querySelector('.filter-btn.active');
+        const filtroActivo = filtroBtn ? filtroBtn.innerText : 'Todo';
         const catReal = filtroActivo === 'Todo' ? 'Todos' : filtroActivo;
         cargarAportes(catReal);
     } catch (e) { console.error(e); }
@@ -274,6 +339,7 @@ window.darLike = async function (idDoc, tipo) {
 // --- 8. CARGAR DATOS ---
 async function cargarAportes(filtro) {
     const container = document.getElementById('postsContainer');
+    if (!container) return;
     container.innerHTML = "<p style='grid-column:1/-1; text-align:center;'>Cargando catálogo...</p>";
 
     const q = query(collection(db, "aportes"), orderBy("fecha", "desc"));
@@ -282,7 +348,6 @@ async function cargarAportes(filtro) {
     todosLosPosts = [];
     const reputacion = {};
 
-    // Calculamos reputación primero
     snapshot.forEach(d => {
         const data = d.data();
         if (data.usuario && data.categoria !== 'Perdidos') {
@@ -294,9 +359,11 @@ async function cargarAportes(filtro) {
     renderizarPosts(todosLosPosts, filtro, "");
 }
 
-// --- 9. RENDERIZAR TARJETAS (DISEÑO FINAL) ---
+// --- 9. RENDERIZAR ---
 function renderizarPosts(lista, filtro, busqueda) {
     const container = document.getElementById('postsContainer');
+    if (!container) return;
+
     const categoriasValidas = modoActual === 'tienda' ? CAT_TIENDA : CAT_FORO;
 
     container.innerHTML = "";
@@ -305,7 +372,6 @@ function renderizarPosts(lista, filtro, busqueda) {
     lista.forEach(item => {
         const data = item.data;
 
-        // Filtros
         if (!categoriasValidas.includes(data.categoria)) return;
         if (filtro !== 'Todos' && data.categoria !== filtro) return;
         if (busqueda && !data.titulo.toLowerCase().includes(busqueda) && !data.descripcion.toLowerCase().includes(busqueda)) return;
@@ -315,13 +381,11 @@ function renderizarPosts(lista, filtro, busqueda) {
         const totalVotos = data.likes || 0;
         const puntos = item.reputacion;
 
-        // --- BADGES DE USUARIO ---
         let statusBadge = '';
         if (modoActual === 'tienda' && puntos >= 5) statusBadge = `<span class="verified-badge">✅ Verificado</span>`;
         else if (modoActual === 'foro' && puntos >= 10) statusBadge = `<span class="user-medal">🏆</span>`;
         else if (modoActual === 'foro' && puntos >= 3) statusBadge = `<span class="user-medal">🥈</span>`;
 
-        // --- BOTONES DE INTERACCIÓN ---
         let btnInteraccion = '';
         const esMio = auth.currentUser?.email === data.usuario;
 
@@ -336,12 +400,14 @@ function renderizarPosts(lista, filtro, busqueda) {
             btnInteraccion = `<span style="font-size:0.8rem; color:#888;">${icono} ${totalVotos}</span>`;
         }
 
-        // --- VISUAL (IMAGEN O PDF) ---
-        let visual = data.tipo === 'imagen'
-            ? `<img src="${data.archivo}" class="card-image-preview">`
-            : `<div style="text-align:center; padding:20px; background:#f8f9fa;"><i class="fas fa-file-pdf" style="font-size:3rem; color:#dc3545;"></i></div>`;
+        // --- CONTROL VISUAL (Si es imagen por defecto, podemos ajustar si quieres) ---
+        let visual = '';
+        if (data.tipo === 'imagen') {
+            visual = `<img src="${data.archivo}" class="card-image-preview">`;
+        } else {
+            visual = `<div style="text-align:center; padding:20px; background:#f8f9fa;"><i class="fas fa-file-pdf" style="font-size:3rem; color:#dc3545;"></i></div>`;
+        }
 
-        // --- ACCIONES (WHATSAPP / DESCARGAR) ---
         let accion = '';
         let etiqueta = '';
         let num = (data.telefono || '').replace(/\D/g, '').replace(/^0+/, '');
@@ -363,7 +429,6 @@ function renderizarPosts(lista, filtro, busqueda) {
         const btnBorrar = esMio ? `<button class="btn-delete" onclick="eliminarPost('${item.id}')"><i class="fas fa-trash-alt"></i></button>` : '';
         const nombreUsuario = data.usuario.split('@')[0];
 
-        // --- HTML FINAL DE LA TARJETA ---
         container.innerHTML += `
             <div class="card">
                 <div style="display:flex; justify-content:space-between; align-items:center;">
