@@ -1,10 +1,10 @@
-/* style.css - VERSIÓN FINAL (BRAINLY STYLE) */
+/* style.css - DISEÑO FINAL CON OJITO DE CONTRASEÑA */
 
-/* --- 1. GENERAL --- */
+/* --- 1. CONFIGURACIÓN GENERAL --- */
 body {
     margin: 0;
     padding: 0;
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Inter', sans-serif;
     background-color: #f0f2f5;
     color: #333;
 }
@@ -16,43 +16,29 @@ body {
 h1,
 h2,
 h3 {
-    font-weight: 600;
+    font-weight: 800;
     color: #1a1a1a;
     margin: 0 0 10px 0;
 }
 
 p {
-    color: #555;
+    color: #666;
     line-height: 1.6;
-    margin: 0 0 10px 0;
+    margin: 0 0 15px 0;
+}
+
+a {
+    text-decoration: none;
+    transition: 0.2s;
+    color: #4e54c8;
 }
 
 button {
     cursor: pointer;
-    transition: 0.2s;
+    transition: all 0.3s ease;
     font-family: inherit;
     border: none;
     outline: none;
-}
-
-input,
-select,
-textarea {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    background: #f9f9f9;
-    font-family: inherit;
-    font-size: 1rem;
-    outline: none;
-}
-
-input:focus,
-select:focus,
-textarea:focus {
-    border-color: #007bff;
-    background: white;
 }
 
 /* --- 2. LOGIN --- */
@@ -63,25 +49,33 @@ textarea:focus {
     background-color: white;
 }
 
+/* Asegúrate de tener tu imagen 'studylink.png' en la carpeta */
 .left-panel {
     flex: 1;
-    background: linear-gradient(rgba(0, 50, 100, 0.85), rgba(0, 30, 60, 0.95)), url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1351&q=80');
+    background: linear-gradient(rgba(10, 20, 70, 0.7), rgba(10, 20, 70, 0.9)), url('studylink.png');
     background-size: cover;
     background-position: center;
     display: flex;
     align-items: center;
     justify-content: center;
     color: white;
-    padding: 40px;
+    padding: 50px;
 }
 
 .left-panel .content {
-    max-width: 450px;
+    max-width: 500px;
 }
 
 .left-panel h1 {
-    font-size: 3rem;
+    font-size: 3.8rem;
     color: white;
+    margin-bottom: 20px;
+    line-height: 1.1;
+}
+
+.left-panel p {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1.3rem;
 }
 
 .right-panel {
@@ -95,48 +89,130 @@ textarea:focus {
 
 .login-container {
     width: 100%;
-    max-width: 400px;
+    max-width: 420px;
+    padding: 20px;
+}
+
+.logo-circle {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(to right, #4e54c8, #8f94fb);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    margin: 0 auto 20px auto;
 }
 
 .input-group {
-    margin-bottom: 20px;
+    margin-bottom: 25px;
 }
 
 .input-group label {
     display: block;
-    margin-bottom: 8px;
-    font-weight: 600;
-    font-size: 0.95rem;
+    margin-bottom: 10px;
+    font-weight: 700;
+    font-size: 0.9rem;
     color: #444;
 }
 
+/* ESTILOS DEL INPUT */
+.login-container input {
+    width: 100%;
+    padding: 15px;
+    background-color: #f3f4f6;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-family: inherit;
+    color: #333;
+    outline: none;
+    transition: 0.3s;
+}
+
+.login-container input:focus {
+    background-color: white;
+    border-color: #4e54c8;
+    box-shadow: 0 4px 15px rgba(78, 84, 200, 0.1);
+}
+
+/* --- NUEVO: ESTILOS DEL OJITO --- */
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-wrapper input {
+    padding-right: 45px;
+    /* Espacio para que el texto no tape el ojo */
+}
+
+.toggle-password {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #aaa;
+    transition: 0.3s;
+    font-size: 1rem;
+    z-index: 10;
+}
+
+.toggle-password:hover {
+    color: #4e54c8;
+}
+
+/* BOTONES */
 #btnLogin,
 #btnRegister,
 #btnEnviarRecovery {
-    background-color: #007bff !important;
+    background: linear-gradient(to right, #4e54c8, #8f94fb);
     color: white;
     width: 100%;
-    padding: 14px;
-    border-radius: 8px;
-    font-weight: bold;
-    margin-top: 10px;
-    display: block;
+    padding: 15px;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 1.1rem;
+    margin-top: 15px;
+    box-shadow: 0 5px 20px rgba(78, 84, 200, 0.3);
+}
+
+#btnLogin:hover,
+#btnRegister:hover,
+#btnEnviarRecovery:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(78, 84, 200, 0.4);
 }
 
 .divider {
     width: 100%;
     text-align: center;
-    margin: 25px 0;
+    margin: 30px 0;
     position: relative;
+}
+
+.divider::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: #eee;
+    z-index: 1;
 }
 
 .divider span {
     background: white;
-    padding: 0 10px;
+    padding: 0 15px;
     position: relative;
     z-index: 2;
     font-size: 0.9rem;
-    color: #888;
+    color: #999;
+    font-weight: 600;
 }
 
 .secondary {
@@ -145,11 +221,17 @@ textarea:focus {
     color: #555;
     width: 100%;
     padding: 12px;
-    border-radius: 8px;
-    font-weight: 600;
+    border-radius: 12px;
+    font-weight: 700;
 }
 
-/* --- 3. APP PRINCIPAL --- */
+.secondary:hover {
+    border-color: #ccc;
+    background-color: #f9f9f9;
+}
+
+/* --- 3. APP PRINCIPAL (NAVBAR, TABS, ETC) --- */
+/* (Mantenemos esto para que no se rompa la app interna) */
 nav {
     background-color: white;
     padding: 15px 5%;
@@ -165,19 +247,12 @@ nav {
 nav .logo {
     font-size: 1.3rem;
     font-weight: 800;
-    color: #007bff;
+    color: #4e54c8;
     display: flex;
     align-items: center;
     gap: 8px;
 }
 
-.nav-actions {
-    display: flex;
-    gap: 15px;
-    align-items: center;
-}
-
-/* Perfil */
 .user-profile-nav {
     display: flex;
     align-items: center;
@@ -238,6 +313,12 @@ nav .logo {
     color: black;
 }
 
+.nav-actions {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
 .btn-sell-nav {
     background: #28a745;
     color: white;
@@ -273,8 +354,8 @@ nav .logo {
 }
 
 .tab-btn.active {
-    color: #007bff;
-    border-bottom: 3px solid #007bff;
+    color: #4e54c8;
+    border-bottom: 3px solid #4e54c8;
     font-weight: 700;
 }
 
@@ -299,8 +380,12 @@ nav .logo {
 }
 
 .search-bar-container input {
-    padding-left: 45px;
+    width: 100%;
+    padding: 12px 12px 12px 45px;
+    border: 1px solid #ddd;
     border-radius: 30px;
+    background: white;
+    outline: none;
 }
 
 .search-bar-container i {
@@ -327,9 +412,9 @@ nav .logo {
 }
 
 .filter-btn.active {
-    background: #007bff;
+    background: #4e54c8;
     color: white;
-    border-color: #007bff;
+    border-color: #4e54c8;
 }
 
 .posts-grid {
@@ -373,7 +458,6 @@ nav .logo {
     border: 1px solid #eee;
 }
 
-/* Badges */
 .badge {
     display: inline-block;
     padding: 4px 10px;
@@ -442,7 +526,6 @@ nav .logo {
     font-size: 0.75rem;
 }
 
-/* Botones Acción */
 .btn-whatsapp {
     display: block;
     text-align: center;
@@ -466,7 +549,6 @@ nav .logo {
     color: white;
 }
 
-/* Botón PERDIDOS (ARREGLADO) */
 .btn-claim {
     display: block;
     text-align: center;
@@ -480,7 +562,6 @@ nav .logo {
     border: 1px solid #b71c1c;
 }
 
-/* Botón RESPONDER (Brainly) */
 .btn-reply {
     display: block;
     width: 100%;
@@ -505,38 +586,50 @@ nav .logo {
     padding: 5px;
 }
 
-/* --- REPUTACIÓN (TIENDA vs FORO) --- */
 .reputation-box {
     display: flex;
     justify-content: space-between;
     align-items: center;
     background: #f8f9fa;
-    padding: 10px;
+    padding: 10px 12px;
     border-radius: 8px;
-    border: 1px solid #eee;
+    border: 1px solid #e9ecef;
     margin-top: auto;
 }
 
-.rep-user {
-    font-size: 0.85rem;
-    font-weight: 700;
-    color: #2c3e50;
-    display: block;
+.seller-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
 }
 
-.rep-badge {
+.rep-user {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #2d3436;
+}
+
+.eneba-badge {
     display: flex;
     align-items: center;
-    gap: 5px;
-    font-size: 0.75rem;
-    margin-top: 2px;
-    font-weight: 700;
+    gap: 6px;
+    font-size: 0.8rem;
+}
+
+.eneba-score {
+    font-weight: 800;
+    color: #2d3436;
+}
+
+.eneba-label {
+    color: #636e72;
+    font-weight: 500;
 }
 
 .btn-vote {
     background: white;
-    border: 1px solid #ddd;
-    color: #007bff;
+    border: 1px solid #dfe6e9;
+    color: #0984e3;
     width: 32px;
     height: 32px;
     border-radius: 50%;
@@ -544,14 +637,15 @@ nav .logo {
     align-items: center;
     justify-content: center;
     transition: 0.2s;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
 }
 
 .btn-vote:hover {
-    background: #007bff;
+    background: #0984e3;
     color: white;
+    transform: scale(1.1);
 }
 
-/* --- 4. VISTA DE DETALLE (BRAINLY STYLE) --- */
 .modal-overlay {
     display: none;
     position: fixed;
@@ -570,7 +664,6 @@ nav .logo {
     display: flex;
 }
 
-/* Modal Grande para Leer */
 .modal-content-large {
     background: white;
     width: 95%;
@@ -609,7 +702,6 @@ nav .logo {
     line-height: 0.8;
 }
 
-/* Estilo Pregunta Grande */
 .detail-question h2 {
     font-size: 1.5rem;
     margin-bottom: 15px;
@@ -631,7 +723,6 @@ nav .logo {
     margin-bottom: 30px;
 }
 
-/* Estilo Respuestas */
 .answers-section {
     margin-top: 40px;
     border-top: 1px solid #eee;
@@ -644,6 +735,7 @@ nav .logo {
     border-radius: 12px;
     margin-bottom: 20px;
     border: 1px solid #d1e3f6;
+    position: relative;
 }
 
 .answer-header {
@@ -660,7 +752,6 @@ nav .logo {
     color: #222;
 }
 
-/* Input Respuesta Fijo Abajo */
 .answer-input-area {
     padding: 15px;
     background: white;
@@ -672,10 +763,12 @@ nav .logo {
 }
 
 .answer-input-area input {
+    width: auto;
     flex: 1;
     border-radius: 25px;
     padding: 12px 20px;
     border: 1px solid #ccc;
+    background: white;
 }
 
 .btn-send-answer {
@@ -690,7 +783,6 @@ nav .logo {
     font-size: 1.2rem;
 }
 
-/* Modal Pequeño (Publicar) */
 .modal-content {
     background: white;
     padding: 30px;
@@ -703,22 +795,27 @@ nav .logo {
 }
 
 .btn-primary {
-    background: #007bff;
+    background: #4e54c8;
     color: white;
     width: 100%;
     padding: 12px;
-    border-radius: 8px;
+    border-radius: 12px;
     font-weight: bold;
     margin-top: 15px;
 }
 
 .file-input-wrapper {
-    border: 2px dashed #ccc;
-    padding: 20px;
+    display: block; /* <--- ¡ESTA LÍNEA ES IMPORTANTE! */
+    border: 2px dashed #cbd5e0;
+    padding: 25px;
     text-align: center;
-    border-radius: 8px;
+    border-radius: 16px;
     cursor: pointer;
     background: #fafafa;
+    transition: 0.3s;
+    margin-top: 15px;
+    margin-bottom: 20px;
+    color: #666;
 }
 
 .btn-admin-float {
@@ -733,6 +830,46 @@ nav .logo {
     z-index: 1000;
 }
 
+.delete-answer {
+    position: absolute;
+    top: 5px;
+    right: 10px;
+    color: #dc3545;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 1.2rem;
+    padding: 2px 5px;
+    border-radius: 4px;
+}
+
+.delete-answer:hover {
+    background-color: #ffebee;
+}
+
+.btn-thanks {
+    background: #ffebee;
+    color: #c62828;
+    border: 1px solid #ffcdd2;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-thanks:hover {
+    background: #ffcdd2;
+    transform: scale(1.05);
+}
+
+.btn-thanks span {
+    font-weight: bold;
+}
+
+/* Responsive */
 @media (max-width: 768px) {
     .split-screen {
         flex-direction: column;
@@ -741,17 +878,33 @@ nav .logo {
     }
 
     .left-panel {
-        flex: 0 0 200px;
+        flex: 0 0 250px;
+        padding: 30px;
+        align-items: flex-end;
+        text-align: left;
     }
 
-    .left-panel p,
-    .social-icons {
+    .left-panel h1 {
+        font-size: 2.5rem;
+    }
+
+    .left-panel p {
         display: none;
     }
 
     .right-panel {
-        margin-top: -20px;
-        border-radius: 20px 20px 0 0;
+        padding: 40px 20px;
+        background: white;
+        border-radius: 30px 30px 0 0;
+        margin-top: -30px;
+    }
+
+    .login-container {
+        padding: 0;
+    }
+
+    .nav-actions .btn-sell-nav span {
+        display: none;
     }
 
     .posts-grid.store-layout {
@@ -778,43 +931,198 @@ nav .logo {
     }
 }
 
-/* Botón Gracias en Respuestas */
-.btn-thanks {
-    background: #ffebee;
-    color: #c62828;
-    border: 1px solid #ffcdd2;
-    padding: 5px 12px;
-    border-radius: 20px;
-    font-size: 0.8rem;
-    display: inline-flex;
+/* --- MEJORAS DEL MODAL VENDER Y FORMULARIOS --- */
+
+/* 1. Estilo para los inputs y selects dentro del Modal (Igual al Login) */
+#uploadForm input[type="text"],
+#uploadForm input[type="number"],
+#uploadForm input[type="tel"],
+#uploadForm select,
+#uploadForm textarea {
+    width: 100%;
+    padding: 12px 15px;
+    background-color: #f3f4f6;
+    /* Fondo gris claro moderno */
+    border: 2px solid transparent;
+    border-radius: 12px;
+    /* Bordes muy redondos */
+    font-size: 0.95rem;
+    font-family: 'Inter', sans-serif;
+    color: #333;
+    outline: none;
+    transition: 0.3s;
+    margin-bottom: 10px;
+}
+
+/* Efecto al hacer clic (Foco) */
+#uploadForm input:focus,
+#uploadForm select:focus,
+#uploadForm textarea:focus {
+    background-color: white;
+    border-color: #4e54c8;
+    box-shadow: 0 4px 10px rgba(78, 84, 200, 0.1);
+}
+
+/* 2. Área de Carga de Archivos (Foto/PDF) más bonita */
+.file-input-wrapper {
+    border: 2px dashed #cbd5e0;
+    /* Borde discontinuo gris azulado */
+    padding: 25px;
+    text-align: center;
+    border-radius: 16px;
+    cursor: pointer;
+    background: #fafafa;
+    transition: 0.3s;
+    margin-top: 15px;
+    margin-bottom: 20px;
+    color: #666;
+}
+
+.file-input-wrapper:hover {
+    background: #f0f4ff;
+    /* Fondo azulito muy suave al pasar el mouse */
+    border-color: #4e54c8;
+    color: #4e54c8;
+}
+
+.file-input-wrapper i {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    display: block;
+    color: #a0aec0;
+}
+
+.file-input-wrapper:hover i {
+    color: #4e54c8;
+}
+
+/* Ocultar el input de archivo feo por defecto */
+#fileInput {
+    display: none;
+}
+
+/* Etiqueta clicable que cubre toda el área */
+.file-input-wrapper label {
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+/* 3. Ajuste de la rejilla del formulario */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+/* En celulares, que se ponga uno debajo del otro */
+@media (max-width: 600px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}
+
+/* --- ESTILOS DEL PANEL ADMIN --- */
+.admin-user-list {
+    max-height: 300px;
+    overflow-y: auto;
+    border: 1px solid #eee;
+    border-radius: 8px;
+}
+
+.user-item {
+    display: flex;
+    justify-content: space-between;
     align-items: center;
-    gap: 5px;
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.user-item:last-child {
+    border-bottom: none;
+}
+
+.user-item span {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #333;
+}
+
+.role-select {
+    padding: 5px;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+    font-size: 0.85rem;
+    background: white;
     cursor: pointer;
-    transition: 0.2s;
 }
 
-.btn-thanks:hover {
-    background: #ffcdd2;
-    transform: scale(1.05);
+/* Colores según el rol en el select */
+.role-select.free {
+    color: #555;
 }
 
-.btn-thanks span {
+.role-select.premium {
+    color: #6200ea;
     font-weight: bold;
 }
 
-/* Botón Eliminar Respuesta */
-.delete-answer {
-    position: absolute;
-    top: 5px;
-    right: 10px;
-    color: #dc3545;
+.role-select.admin {
+    color: #ff9800;
     font-weight: bold;
-    cursor: pointer;
-    font-size: 1.2rem;
-    padding: 2px 5px;
-    border-radius: 4px;
 }
 
-.delete-answer:hover {
-    background-color: #ffebee;
+/* --- NUEVOS ESTILOS PARA EL ENCABEZADO Y BOTÓN DE ACCIÓN --- */
+
+/* Contenedor superior para título y botón */
+.feed-header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    /* Espacio debajo del título/botón */
+}
+
+/* El nuevo botón dinámico (Vender / Publicar) */
+.btn-header-action {
+    background: #4e54c8;
+    /* Color principal azul/morado */
+    color: white;
+    padding: 10px 20px;
+    border-radius: 25px;
+    /* Bordes bien redondos */
+    font-weight: 700;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    /* Espacio entre icono y texto */
+    box-shadow: 0 4px 10px rgba(78, 84, 200, 0.2);
+    /* Sombra suave */
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-header-action:hover {
+    background: #3f44a5;
+    /* Color un poco más oscuro al pasar el mouse */
+    transform: translateY(-2px);
+    /* Se levanta un poquito */
+    box-shadow: 0 6px 15px rgba(78, 84, 200, 0.3);
+}
+
+/* Ajuste para celulares: que el botón baje si no hay espacio */
+@media (max-width: 600px) {
+    .feed-header-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .btn-header-action {
+        width: 100%;
+        justify-content: center;
+    }
 }

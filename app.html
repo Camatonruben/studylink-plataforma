@@ -13,6 +13,7 @@
 
     <nav>
         <div class="logo">🎓 StudyLink</div>
+
         <div class="nav-actions">
             <div id="userProfileDisplay" class="user-profile-nav" style="display: none;">
                 <div class="avatar-circle" id="userAvatar">U</div>
@@ -21,8 +22,6 @@
                     <span id="userRankBadge" class="rank-badge">...</span>
                 </div>
             </div>
-            <button id="btnAbrirModal" class="btn-sell-nav"><i class="fas fa-plus-circle"></i> <span
-                    class="btn-text">Vender</span></button>
             <button id="btnLogout" class="btn-logout"><i class="fas fa-sign-out-alt"></i></button>
         </div>
     </nav>
@@ -42,7 +41,11 @@
             </div>
 
             <div class="feed-header">
-                <h2 id="tituloMuro">📦 Mercado Estudiantil</h2>
+                <div class="feed-header-top">
+                    <h2 id="tituloMuro" style="margin-bottom: 0;">📦 Mercado Estudiantil</h2>
+                    <div id="headerActionBtnContainer"></div>
+                </div>
+
                 <div class="search-bar-container">
                     <i class="fas fa-search"></i>
                     <input type="text" id="searchInput" placeholder="Buscar..." onkeyup="buscarPosts()">
@@ -70,11 +73,11 @@
                     </div>
                     <textarea id="descripcionApunte" placeholder="Descripción detallada..." rows="3"
                         style="margin-top:10px;"></textarea>
-                    <div class="file-input-wrapper">
+                    <label class="file-input-wrapper" for="fileInput">
                         <i class="fas fa-cloud-upload-alt"></i>
-                        <label for="fileInput">Foto / PDF (Opcional)</label>
+                        <span>Foto / PDF (Opcional)</span>
                         <input type="file" id="fileInput" accept=".pdf, image/*">
-                    </div>
+                    </label>
                     <button type="submit" class="btn-primary">Publicar Ahora</button>
                 </form>
             </section>
@@ -90,7 +93,6 @@
 
             <div class="modal-body">
                 <div id="detalleContenido"></div>
-
                 <div class="answers-section">
                     <h4>Respuestas de la comunidad 👇</h4>
                     <div id="listaRespuestas"></div>
@@ -100,6 +102,34 @@
             <div class="answer-input-area">
                 <input type="text" id="inputRespuesta" placeholder="Añade tu respuesta..." autocomplete="off">
                 <button onclick="enviarRespuesta()" class="btn-send-answer"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+    <div id="modalAdmin" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>👑 Gestión de Usuarios</h3>
+                <span class="close-modal" onclick="cerrarPanelAdmin()">&times;</span>
+            </div>
+
+            <div class="modal-body">
+                <div style="margin-bottom: 15px;">
+                    <input type="text" id="adminSearch" placeholder="🔍 Buscar correo..."
+                        onkeyup="filtrarUsuariosAdmin()"
+                        style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #ddd;">
+                </div>
+
+                <div id="listaUsuariosAdmin" class="admin-user-list">
+                    <p style="text-align: center; color: #888;">Cargando usuarios...</p>
+                </div>
+
+                <div
+                    style="margin-top: 20px; padding: 10px; background: #e3f2fd; border-radius: 8px; font-size: 0.85rem; color: #0d47a1;">
+                    ℹ️ <strong>Roles:</strong> <br>
+                    • <strong>Free:</strong> Básico (3 posts).<br>
+                    • <strong>Premium:</strong> Ilimitado + Insignia.<br>
+                    • <strong>Admin:</strong> Control total.
+                </div>
             </div>
         </div>
     </div>

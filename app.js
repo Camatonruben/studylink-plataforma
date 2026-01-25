@@ -2,6 +2,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebas
 import { getFirestore, collection, addDoc, getDocs, orderBy, query, deleteDoc, doc, updateDoc, increment, setDoc, getDoc, where, onSnapshot } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 
+// --- CONFIGURACIÓN FIREBASE ---
 const firebaseConfig = {
     apiKey: "AIzaSyCT5BcsMC7qnAkgohz4DvBL60Aj577iCaQ",
     authDomain: "studylink-ceb30.firebaseapp.com",
@@ -26,11 +27,17 @@ let todosLosPosts = [];
 let datosUsuario = null;
 let postActualId = null;
 
+// --- 1. DETECTAR USUARIO ---
 onAuthStateChanged(auth, (user) => {
-    if (!user) window.location.href = "index.html";
-    else { cargarDatosUsuario(user.email); inicializarModo('tienda'); }
+    if (!user) {
+        window.location.href = "index.html";
+    } else {
+        cargarDatosUsuario(user.email);
+        inicializarModo('tienda');
+    }
 });
 
+// --- 2. CARGAR PERFIL Y RANGOS ---
 function cargarDatosUsuario(email) {
     const docRef = doc(db, "usuarios", email);
     onSnapshot(docRef, async (docSnap) => {
@@ -56,11 +63,13 @@ function cargarDatosUsuario(email) {
     });
 }
 
+// --- 3. RENDERIZAR POSTS ---
 function renderizarPosts(lista, filtro, busqueda) {
     const container = document.getElementById('postsContainer');
     if (!container) return;
     const categoriasValidas = modoActual === 'tienda' ? CAT_TIENDA : CAT_FORO;
     container.innerHTML = "";
+    let hayResultados = false;
 
     lista.forEach(item => {
         const data = item.data;
@@ -68,20 +77,33 @@ function renderizarPosts(lista, filtro, busqueda) {
         if (filtro !== 'Todos' && data.categoria !== filtro) return;
         if (busqueda && !data.titulo.toLowerCase().includes(busqueda) && !data.descripcion.toLowerCase().includes(busqueda)) return;
 
+        hayResultados = true;
         const puntos = item.reputacion || 0;
         let badgeHtml = '';
 
         if (modoActual === 'tienda') {
             let color = '#f0ad4e'; let txt = 'Buena';
-            if (puntos === 0) { color = '#bbb'; txt = 'Nuevo'; }
-            if (puntos > 10) { color = '#00c853'; txt = 'Excelente'; }
-            badgeHtml = `<div class="eneba-badge"><i class="fas fa-star" style="color:${color}"></i><span class="eneba-score">${puntos}</span><span class="eneba-label">${txt}</span></div>`;
+            if (puntos === 0) { color = '#b2bec3'; txt = 'Nuevo'; }
+            if (puntos > 10) { color = '#00b894'; txt = 'Excelente'; }
+
+            badgeHtml = `
+                <div class="eneba-badge">
+                    <i class="fas fa-star" style="color:${color}"></i>
+                    <span class="eneba-score">${puntos}.0</span>
+                    <span class="eneba-label">${txt}</span>
+                </div>`;
         } else {
-            badgeHtml = `<span style="font-size:0.8rem; color:#888;">Alumno</span>`;
+            badgeHtml = `<span style="font-size:0.75rem; color:#888; font-weight:600;">Alumno</span>`;
         }
 
-        let visual = (data.archivo && data.archivo.length > 5) ?
-            (data.tipo === 'imagen' ? `<img src="${data.archivo}" class="card-image-preview">` : `<div style="padding:20px; text-align:center; background:#f8f9fa;"><i class="fas fa-file-pdf fa-3x" style="color:#d32f2f"></i></div>`) : '';
+        let visual = '';
+        if (data.archivo && data.archivo.length > 10 && data.archivo.includes('http')) {
+            if (data.tipo === 'imagen') {
+                visual = `<img src="${data.archivo}" class="card-image-preview">`;
+            } else {
+                visual = `<div style="padding:20px; text-align:center; background:#f8f9fa;"><i class="fas fa-file-pdf fa-3x" style="color:#d32f2f"></i></div>`;
+            }
+        }
 
         let accion = '';
         let num = (data.telefono || '').replace(/\D/g, '').replace(/^0+/, '');
@@ -99,40 +121,39 @@ function renderizarPosts(lista, filtro, busqueda) {
         }
 
         const esMio = auth.currentUser?.email === data.usuario;
+        let btnVote = (!esMio && data.categoria !== 'Perdidos' && modoActual === 'tienda')
+            ? `<button onclick="darLike('${item.id}')" class="btn-vote" title="Votar">+1</button>` : '';
 
-        let btnVote = '';
-        if (modoActual === 'tienda' && !esMio) {
-            btnVote = `<button onclick="darLike('${item.id}')" class="btn-vote" title="Recomendar Vendedor">+1</button>`;
-        }
-
-        const btnBorrar = esMio ? `<button class="btn-delete" onclick="eliminarPost('${item.id}')"><i class="fas fa-trash-alt"></i></button>` : '';
+        const btnBorrar = esMio ? `<button class="btn-delete" onclick="eliminarPost('${item.id}')" title="Borrar"><i class="fas fa-trash-alt"></i></button>` : '';
 
         container.innerHTML += `
             <div class="card">
-                <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px;">
                     <span class="badge ${data.categoria}">${modoActual === 'tienda' && data.precio > 0 ? '$' + data.precio : data.categoria}</span>
                     ${btnBorrar}
                 </div>
-                <h3>${data.titulo}</h3>
-                <p style="font-size:0.9rem; color:#555;">${data.descripcion}</p>
+                
+                <h3 style="margin-bottom:5px;">${data.titulo}</h3>
+                <p style="font-size:0.9rem; color:#636e72; margin-bottom:15px; flex-grow:1;">${data.descripcion}</p>
                 ${visual}
                 
-                <div class="reputation-box" style="margin-top:auto;">
-                    <div>
+                <div class="reputation-box">
+                    <div class="seller-info">
                         <span class="rep-user">${data.usuario.split('@')[0]}</span>
                         ${badgeHtml}
                     </div>
-                    <div style="display:flex; align-items:center; gap:5px;">
+                    <div style="display:flex; align-items:center;">
                         ${btnVote}
                     </div>
                 </div>
-                <div style="margin-top:15px;">${accion}</div>
+                <div style="margin-top:12px;">${accion}</div>
             </div>`;
     });
-    if (!container.innerHTML) container.innerHTML = "<p style='text-align:center; color:#999; grid-column:1/-1;'>No hay resultados.</p>";
+
+    if (!hayResultados) container.innerHTML = "<p style='text-align:center; color:#999; grid-column:1/-1; margin-top:30px;'>No se encontraron resultados.</p>";
 }
 
-// --- VISOR DE DETALLE Y RESPUESTAS (CON BOTÓN DE ELIMINAR) ---
+// --- 4. DETALLE DE POST (FORO) ---
 window.abrirDetallePost = async function (id) {
     postActualId = id;
     const modal = document.getElementById('modalDetalle');
@@ -140,9 +161,9 @@ window.abrirDetallePost = async function (id) {
 
     const postItem = todosLosPosts.find(p => p.id === id);
     if (!postItem) return;
-    const p = postItem.data; // Datos de la Pregunta (Dueño)
+    const p = postItem.data;
 
-    let imgHtml = (p.archivo && p.archivo.length > 5) ? `<img src="${p.archivo}" style="max-width:100%; border-radius:8px; margin-top:10px;">` : '';
+    let imgHtml = (p.archivo && p.archivo.length > 10 && p.archivo.includes('http')) ? `<img src="${p.archivo}" style="max-width:100%; border-radius:8px; margin-top:10px;">` : '';
 
     contenido.innerHTML = `
         <div class="detail-question">
@@ -165,23 +186,18 @@ window.abrirDetallePost = async function (id) {
         lista.innerHTML = "";
 
         let comentarios = [];
-        snapshot.forEach(doc => {
-            comentarios.push({ id: doc.id, ...doc.data() });
-        });
-
+        snapshot.forEach(doc => { comentarios.push({ id: doc.id, ...doc.data() }); });
         comentarios.sort((a, b) => a.fecha.seconds - b.fecha.seconds);
 
-        // --- LÓGICA DE PERMISOS PARA BORRAR ---
         const miEmail = auth.currentUser.email;
         const miUser = miEmail.split('@')[0];
         const soyAdmin = datosUsuario && datosUsuario.rol === 'admin';
-        const soyDueñoPost = miEmail === p.usuario; // El que hizo la pregunta
+        const soyDueñoPost = miEmail === p.usuario;
 
         comentarios.forEach(r => {
             const likes = r.likes || 0;
-            const soyAutorRespuesta = miUser === r.autor; // El que escribió la respuesta
+            const soyAutorRespuesta = miUser === r.autor;
 
-            // ¿Mostrar botón borrar?
             let btnEliminar = '';
             if (soyAdmin || soyDueñoPost || soyAutorRespuesta) {
                 btnEliminar = `<span class="delete-answer" onclick="eliminarComentario('${r.id}')" title="Borrar respuesta">&times;</span>`;
@@ -195,34 +211,24 @@ window.abrirDetallePost = async function (id) {
                         <span>${r.fecha.toDate().toLocaleDateString()}</span>
                     </div>
                     <div class="answer-body">${r.texto}</div>
-                    
                     <div style="margin-top:10px; text-align:right;">
-                        <button onclick="darGraciasRespuesta('${r.id}')" class="btn-thanks">
-                            ❤️ Gracias <span>${likes}</span>
-                        </button>
+                        <button onclick="darGraciasRespuesta('${r.id}')" class="btn-thanks">❤️ Gracias <span>${likes}</span></button>
                     </div>
-                </div>
-            `;
+                </div>`;
         });
 
         if (comentarios.length === 0) lista.innerHTML = "<p style='text-align:center; color:#999; margin-top:20px;'>Nadie ha respondido aún. ¡Sé el primero!</p>";
     });
 }
 
-// --- NUEVA FUNCIÓN: BORRAR COMENTARIO ---
+// --- 5. FUNCIONES DE INTERACCIÓN ---
 window.eliminarComentario = async function (id) {
-    if (!confirm("¿Quieres eliminar esta respuesta?")) return;
-    try {
-        await deleteDoc(doc(db, "comentarios", id));
-        // No hace falta recargar, el onSnapshot lo borra de la pantalla solito
-    } catch (e) {
-        console.error(e);
-        alert("Error al eliminar.");
-    }
+    if (!confirm("¿Borrar respuesta?")) return;
+    try { await deleteDoc(doc(db, "comentarios", id)); } catch (e) { console.error(e); }
 }
 
 window.darGraciasRespuesta = async function (idComentario) {
-    if (localStorage.getItem(`gracias_${idComentario}`)) return alert("Ya agradeciste esta respuesta.");
+    if (localStorage.getItem(`gracias_${idComentario}`)) return alert("Ya agradeciste.");
     try {
         await updateDoc(doc(db, "comentarios", idComentario), { likes: increment(1) });
         localStorage.setItem(`gracias_${idComentario}`, "true");
@@ -234,7 +240,7 @@ window.cerrarDetalle = function () {
 }
 
 window.enviarRespuesta = async function () {
-    if (!postActualId) return alert("Error: No se identificó el post.");
+    if (!postActualId) return;
     const input = document.getElementById('inputRespuesta');
     const texto = input.value.trim();
     if (!texto) return;
@@ -251,17 +257,35 @@ window.enviarRespuesta = async function () {
     } catch (e) { console.error(e); alert("No se pudo enviar."); }
 }
 
-// --- FUNCIONES RESTANTES ---
+// --- 6. NAVEGACIÓN Y CARGA ---
 window.cambiarModo = function (modo) {
     modoActual = modo;
     document.getElementById('tabTienda').className = modo === 'tienda' ? 'tab-btn active' : 'tab-btn';
     document.getElementById('tabForo').className = modo === 'foro' ? 'tab-btn active' : 'tab-btn';
 
     const esTienda = modo === 'tienda';
-    document.getElementById('camposVenta').style.display = esTienda ? 'grid' : 'none';
-    document.getElementById('heroStore').style.display = esTienda ? 'block' : 'none';
-    document.getElementById('tituloMuro').innerText = esTienda ? "📦 Mercado Estudiantil" : "💬 Foro Académico";
-    document.getElementById('tituloFormulario').innerText = esTienda ? "🚀 Vender" : "❓ Preguntar";
+    const btnContainer = document.getElementById('headerActionBtnContainer');
+
+    if (esTienda) {
+        // --- MODO TIENDA ---
+        document.getElementById('camposVenta').style.display = 'grid';
+        document.getElementById('heroStore').style.display = 'block';
+        document.getElementById('tituloMuro').innerText = "📦 Mercado Estudiantil";
+        document.getElementById('tituloFormulario').innerText = "🚀 Vender Producto";
+
+        // Botón específico para Tienda
+        btnContainer.innerHTML = `<button onclick="abrirModal()" class="btn-header-action"><i class="fas fa-store"></i> Vender</button>`;
+
+    } else {
+        // --- MODO FORO ---
+        document.getElementById('camposVenta').style.display = 'none';
+        document.getElementById('heroStore').style.display = 'none';
+        document.getElementById('tituloMuro').innerText = "💬 Foro Académico";
+        document.getElementById('tituloFormulario').innerText = "❓ Realizar Pregunta";
+
+        // Botón específico para Foro
+        btnContainer.innerHTML = `<button onclick="abrirModal()" class="btn-header-action"><i class="fas fa-pen"></i> Publicar</button>`;
+    }
 
     const container = document.getElementById('postsContainer');
     if (esTienda) container.classList.add('store-layout'); else container.classList.remove('store-layout');
@@ -289,6 +313,7 @@ async function cargarAportes(filtro) {
     renderizarPosts(todosLosPosts, filtro, "");
 }
 
+// --- 7. SUBIR PRODUCTO/DUDA ---
 document.getElementById('uploadForm').addEventListener('submit', async (e) => {
     e.preventDefault();
     const btn = e.target.querySelector('button');
@@ -321,6 +346,7 @@ document.getElementById('uploadForm').addEventListener('submit', async (e) => {
     alert("Publicado!"); e.target.reset(); window.cerrarModal(); cargarAportes('Todos'); btn.disabled = false; btn.innerText = "Publicar";
 });
 
+// --- 8. HELPERS GLOBALES Y BOTÓN ADMIN ---
 window.filtrar = (c) => { document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active')); event.target.classList.add('active'); cargarAportes(c); }
 window.buscarPosts = () => { renderizarPosts(todosLosPosts, document.querySelector('.filter-btn.active').innerText === 'Todo' ? 'Todos' : document.querySelector('.filter-btn.active').innerText, document.getElementById('searchInput').value.toLowerCase()); }
 window.darLike = async (id) => {
@@ -331,7 +357,117 @@ window.darLike = async (id) => {
 window.eliminarPost = async (id) => { if (confirm("¿Borrar?")) { await deleteDoc(doc(db, "aportes", id)); cargarAportes('Todos'); } }
 window.abrirModal = () => document.getElementById('modalOverlay').classList.add('active');
 window.cerrarModal = () => document.getElementById('modalOverlay').classList.remove('active');
-document.getElementById('btnAbrirModal').addEventListener('click', window.abrirModal);
 document.getElementById('btnLogout').addEventListener('click', () => signOut(auth).then(() => window.location.href = "index.html"));
-function mostrarPanelAdmin() { if (!document.querySelector('.btn-admin-float')) { const b = document.createElement('button'); b.innerText = "👑"; b.className = "btn-admin-float"; b.onclick = () => document.getElementById('modalAdmin').style.display = 'flex'; document.body.appendChild(b); } }
+
+// === CORRECCIÓN AQUÍ: EL BOTÓN AHORA LLAMA A LA FUNCIÓN CORRECTA ===
+function mostrarPanelAdmin() {
+    if (!document.querySelector('.btn-admin-float')) {
+        const b = document.createElement('button');
+        b.innerText = "👑";
+        b.className = "btn-admin-float";
+        b.onclick = () => window.mostrarPanelAdmin(); // <-- ¡ESTE FUE EL ARREGLO!
+        document.body.appendChild(b);
+    }
+}
 function ocultarPanelAdmin() { const b = document.querySelector('.btn-admin-float'); if (b) b.remove(); }
+
+// --- 9. LÓGICA DEL PANEL DE ADMINISTRADOR ---
+
+let listaUsuariosCache = [];
+
+// 1. Función para abrir y cargar el panel
+window.mostrarPanelAdmin = async function () {
+    const modal = document.getElementById('modalAdmin');
+    if (modal) {
+        modal.style.display = 'flex';
+        await cargarUsuariosPanel();
+    }
+}
+
+window.cerrarPanelAdmin = function () {
+    document.getElementById('modalAdmin').style.display = 'none';
+}
+
+// 2. Cargar todos los usuarios de Firebase
+async function cargarUsuariosPanel() {
+    const container = document.getElementById('listaUsuariosAdmin');
+    container.innerHTML = "<p style='text-align:center; padding:20px;'>Cargando...</p>";
+
+    try {
+        const querySnapshot = await getDocs(collection(db, "usuarios"));
+        listaUsuariosCache = [];
+
+        querySnapshot.forEach((doc) => {
+            listaUsuariosCache.push({
+                email: doc.id,
+                ...doc.data()
+            });
+        });
+
+        renderizarUsuariosAdmin(listaUsuariosCache);
+
+    } catch (e) {
+        console.error("Error al cargar usuarios:", e);
+        container.innerHTML = "<p style='color:red; text-align:center;'>Error al cargar datos.</p>";
+    }
+}
+
+// 3. Dibujar la lista en el HTML
+function renderizarUsuariosAdmin(usuarios) {
+    const container = document.getElementById('listaUsuariosAdmin');
+    container.innerHTML = "";
+
+    if (usuarios.length === 0) {
+        container.innerHTML = "<p style='text-align:center; padding:10px;'>No se encontraron usuarios.</p>";
+        return;
+    }
+
+    usuarios.forEach(u => {
+        const isFree = u.rol === 'free' ? 'selected' : '';
+        const isPrem = u.rol === 'premium' ? 'selected' : '';
+        const isAdmin = u.rol === 'admin' ? 'selected' : '';
+
+        const item = document.createElement('div');
+        item.className = 'user-item';
+        item.innerHTML = `
+            <span>${u.email}</span>
+            <select class="role-select ${u.rol}" onchange="cambiarRolUsuario('${u.email}', this.value)">
+                <option value="free" ${isFree}>Free</option>
+                <option value="premium" ${isPrem}>Premium</option>
+                <option value="admin" ${isAdmin}>Admin</option>
+            </select>
+        `;
+        container.appendChild(item);
+    });
+}
+
+// 4. Guardar el cambio de rol
+window.cambiarRolUsuario = async function (email, nuevoRol) {
+    if (!confirm(`¿Cambiar rol de ${email} a ${nuevoRol.toUpperCase()}?`)) {
+        renderizarUsuariosAdmin(listaUsuariosCache);
+        return;
+    }
+
+    try {
+        const userRef = doc(db, "usuarios", email);
+        await updateDoc(userRef, {
+            rol: nuevoRol
+        });
+        alert(`✅ Rol actualizado a: ${nuevoRol}`);
+
+        const userIndex = listaUsuariosCache.findIndex(u => u.email === email);
+        if (userIndex !== -1) listaUsuariosCache[userIndex].rol = nuevoRol;
+        renderizarUsuariosAdmin(listaUsuariosCache);
+
+    } catch (e) {
+        console.error(e);
+        alert("❌ Error al actualizar el rol.");
+    }
+}
+
+// 5. Filtro del buscador
+window.filtrarUsuariosAdmin = function () {
+    const texto = document.getElementById('adminSearch').value.toLowerCase();
+    const filtrados = listaUsuariosCache.filter(u => u.email.toLowerCase().includes(texto));
+    renderizarUsuariosAdmin(filtrados);
+}

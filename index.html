@@ -4,109 +4,96 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Acceso - StudyLink</title>
+    <title>Bienvenido a StudyLink</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 
 <body>
 
     <div class="split-screen">
-
         <div class="left-panel">
             <div class="content">
-                <h1>Bienvenido a StudyLink</h1>
-                <p>Todo lo que necesitas para tu semestre, en un solo lugar.</p>
-                <div class="social-icons">
-                    <span>🎓</span> <span>🚀</span> <span>📚</span>
-                </div>
+                <h1>Bienvenido a StudyLink 🎓</h1>
+                <p>Todo lo que necesitas para tu semestre, en un solo lugar. 📖</p>
             </div>
         </div>
 
         <div class="right-panel">
 
-            <div class="login-container" id="loginBox">
-                <h2>Iniciar Sesión</h2>
-                <p>Ingresa tus credenciales para continuar</p>
+            <div class="login-container" id="loginForm">
+                <div style="text-align: center; margin-bottom: 30px;">
+                    <div class="logo-circle">🎓</div>
+                    <h2>Iniciar Sesión</h2>
+                    <p style="color: #888;">Usa tu cuenta institucional</p>
+                </div>
 
-                <form id="formLogin">
-                    <div class="input-group">
-                        <label>Correo Electrónico</label>
-                        <input type="email" id="emailLogin" placeholder="estudiante@ug.edu.ec" required>
+                <div class="input-group">
+                    <label>Email</label>
+                    <input type="email" id="emailLogin" placeholder="ejemplo@ug.edu.ec">
+                </div>
+
+                <div class="input-group">
+                    <label>Contraseña</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="passwordLogin" placeholder="••••••••">
+                        <i class="fas fa-eye toggle-password" id="eyeLogin"></i>
                     </div>
-
-                    <div class="input-group">
-                        <label>Contraseña</label>
-                        <input type="password" id="passLogin" placeholder="********" required>
+                    <div style="text-align: right; margin-top: 8px;">
+                        <a href="#" id="forgotPasswordLink"
+                            style="font-size: 0.9rem; color: #4e54c8; font-weight: 600;">¿Olvidaste tu contraseña?</a>
                     </div>
+                </div>
 
-                    <div style="text-align: right; margin-bottom: 15px;">
-                        <a href="#" id="linkOlvidaste"
-                            style="color:#007bff; text-decoration:none; font-size:0.9rem;">¿Olvidaste tu contraseña?</a>
-                    </div>
-
-                    <button type="submit" id="btnLogin">Entrar ahora</button>
-
-                    <div class="divider"><span>o</span></div>
-
-                    <button type="button" id="btnIrARegistro" class="secondary">Crear cuenta nueva</button>
-                </form>
-
-                <p id="msgLogin" class="error-msg"
-                    style="text-align:center; margin-top:15px; font-size:0.9rem; color:#dc3545;"></p>
+                <button id="btnLogin">ENTRAR AHORA</button>
+                <div class="divider"><span>o</span></div>
+                <p style="text-align: center; color: #888;">
+                    ¿No tienes cuenta? <a href="#" id="showRegister" style="color: #4e54c8; font-weight: 700;">Crear una
+                        cuenta</a>
+                </p>
             </div>
 
-            <div class="login-container" id="registerBox" style="display: none;">
-                <h2>Crear Cuenta</h2>
-                <p>Únete a la comunidad StudyLink</p>
+            <div class="login-container" id="registerForm" style="display: none;">
+                <div style="text-align: center; margin-bottom: 30px;">
+                    <h2>Crear Cuenta</h2>
+                    <p style="color: #888;">Únete a la comunidad StudyLink</p>
+                </div>
+                <div class="input-group">
+                    <label>Email Universitario</label>
+                    <input type="email" id="emailRegister" placeholder="ejemplo@ug.edu.ec">
+                </div>
 
-                <form id="formRegister">
-                    <div class="input-group">
-                        <label>Correo Institucional</label>
-                        <input type="email" id="emailRegister" placeholder="nombre.apellido@ug.edu.ec" required>
+                <div class="input-group">
+                    <label>Contraseña Segura</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="passwordRegister" placeholder="Mínimo 6 caracteres">
+                        <i class="fas fa-eye toggle-password" id="eyeRegister"></i>
                     </div>
+                </div>
 
-                    <div class="input-group">
-                        <label>Crear Contraseña</label>
-                        <input type="password" id="passRegister" placeholder="Mínimo 6 caracteres" required>
-                    </div>
-
-                    <button type="submit" id="btnRegister">Registrarse</button>
-
-                    <div class="divider"><span>o</span></div>
-
-                    <button type="button" id="btnVolverLogin" class="secondary">¿Ya tienes cuenta? Inicia
-                        sesión</button>
-                </form>
-
-                <p id="msgRegister" class="error-msg"
-                    style="text-align:center; margin-top:15px; font-size:0.9rem; color:#dc3545;"></p>
+                <button id="btnRegister">REGISTRARSE</button>
+                <div class="divider"><span>o</span></div>
+                <p style="text-align: center; color: #888;">
+                    ¿Ya tienes cuenta? <a href="#" id="showLogin" style="color: #4e54c8; font-weight: 700;">Inicia
+                        Sesión</a>
+                </p>
             </div>
 
-            <div class="login-container" id="forgotBox" style="display: none;">
-                <h2>Recuperar Contraseña</h2>
-                <p>Te enviaremos un enlace para restablecerla.</p>
-
-                <form id="formForgot">
-                    <div class="input-group">
-                        <label>Correo Institucional</label>
-                        <input type="email" id="emailForgot" placeholder="Ingresa tu correo registrado" required>
-                    </div>
-
-                    <button type="submit" id="btnEnviarRecovery">Enviar enlace</button>
-
-                    <div class="divider"><span>o</span></div>
-
-                    <button type="button" id="btnVolverDeForgot" class="secondary">Volver al inicio</button>
-                </form>
-
-                <p id="msgForgot" class="error-msg" style="text-align:center; margin-top:15px; font-size:0.9rem;"></p>
+            <div class="login-container" id="recoveryForm" style="display: none;">
+                <h2 style="text-align: center;">Recuperar Contraseña</h2>
+                <p style="text-align: center; margin-bottom: 30px;">Te enviaremos un enlace a tu correo.</p>
+                <div class="input-group">
+                    <label>Email</label>
+                    <input type="email" id="emailRecovery" placeholder="Tu correo registrado">
+                </div>
+                <button id="btnEnviarRecovery">ENVIAR ENLACE</button>
+                <button class="secondary" id="cancelRecovery" style="margin-top: 10px;">Cancelar</button>
             </div>
-
         </div>
     </div>
 
-    <script type="module" src="main.js"></script>
+    <script type="module" src="index.js"></script>
 </body>
 
 </html>
