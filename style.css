@@ -139,30 +139,39 @@ button {
 }
 
 /* --- NUEVO: ESTILOS DEL OJITO --- */
+/* --- ESTILOS PARA QUE EL OJITO QUEDE ADENTRO --- */
+
+/* 1. El contenedor padre debe ser "relativo" para atrapar al icono */
 .password-wrapper {
     position: relative;
     width: 100%;
+    display: flex;
+    /* Asegura que se comporte bien */
+    align-items: center;
 }
 
+/* 2. El Input debe dejar espacio a la derecha para que el texto no toque el ojo */
 .password-wrapper input {
+    width: 100%;
     padding-right: 45px;
-    /* Espacio para que el texto no tape el ojo */
+    /* Espacio para el icono */
+    /* Asegúrate de mantener tus otros estilos de borde/color aquí si los tienes */
 }
 
-.toggle-password {
+/* 3. El Ícono debe flotar (absoluto) a la derecha */
+.password-wrapper i {
     position: absolute;
     right: 15px;
+    /* Pegado a la derecha */
     top: 50%;
+    /* Centrado verticalmente */
     transform: translateY(-50%);
+    /* Ajuste fino del centro */
     cursor: pointer;
-    color: #aaa;
-    transition: 0.3s;
-    font-size: 1rem;
+    color: #666;
+    /* Color gris suave */
     z-index: 10;
-}
-
-.toggle-password:hover {
-    color: #4e54c8;
+    /* Que quede por encima del input */
 }
 
 /* BOTONES */

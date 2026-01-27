@@ -78,23 +78,32 @@ document.getElementById('cancelRecovery').onclick = (e) => { e.preventDefault();
 function configurarOjito(idInput, idIcono) {
     const inputPass = document.getElementById(idInput);
     const icono = document.getElementById(idIcono);
+
     if (inputPass && icono) {
         icono.addEventListener('click', () => {
             const tipo = inputPass.getAttribute('type');
+
             if (tipo === 'password') {
+                // 1. MOSTRAR CONTRASEÑA
                 inputPass.setAttribute('type', 'text');
-                icono.classList.remove('fa-eye');
-                icono.classList.add('fa-eye-slash');
+
+                // Queremos ver el ojo ABIERTO (sin raya)
+                icono.classList.remove('fa-eye-slash'); // Quitamos la raya
+                icono.classList.add('fa-eye');          // Ponemos el ojo abierto
+
             } else {
+                // 2. OCULTAR CONTRASEÑA
                 inputPass.setAttribute('type', 'password');
-                icono.classList.remove('fa-eye-slash');
-                icono.classList.add('fa-eye');
+
+                // Queremos ver el ojo TACHADO (con raya)
+                icono.classList.remove('fa-eye');       // Quitamos el ojo abierto
+                icono.classList.add('fa-eye-slash');    // Ponemos la raya
             }
         });
     }
 }
 
-configurarOjito('passwordLogin', 'eyeLogin');
+configurarOjito('passwordLogin', 'togglePassword');
 configurarOjito('passwordRegister', 'eyeRegister');
 
 // --- 7. PERMITIR ENTER PARA ENVIAR (UX MEJORADA) ---
